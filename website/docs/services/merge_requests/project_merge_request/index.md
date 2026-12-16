@@ -322,11 +322,6 @@ GraphQL response envelope
     <td>Target branch of the merge request.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="target_branch_exists" /></td>
-    <td><code>boolean</code></td>
-    <td>Indicates if the target branch of the merge request exists.</td>
-</tr>
-<tr>
     <td><CopyableCode code="target_branch_path" /></td>
     <td><code>string</code></td>
     <td>Path to the target branch of the merge request.</td>
@@ -335,11 +330,6 @@ GraphQL response envelope
     <td><CopyableCode code="time_estimate" /></td>
     <td><code>integer</code></td>
     <td>Time estimate of the merge request.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="time_to_merge" /></td>
-    <td><code>integer</code></td>
-    <td>Time in seconds from creation to merge. Null if the merge request is not merged or its merge time was not recorded.</td>
 </tr>
 <tr>
     <td><CopyableCode code="title" /></td>
@@ -510,10 +500,8 @@ squash_read_only,
 state,
 supports_lock_on_merge,
 target_branch,
-target_branch_exists,
 target_branch_path,
 time_estimate,
-time_to_merge,
 title,
 total_time_spent,
 updated_at,
