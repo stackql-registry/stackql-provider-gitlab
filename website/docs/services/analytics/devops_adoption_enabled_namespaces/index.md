@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the devops_adoption_enabled_namespaces resource in the gitlab analytics service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---

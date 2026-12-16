@@ -378,7 +378,13 @@ function buildMethod(row) {
     },
     'x-stackQL-graphQL': {
       id,
-      url: `https://${DEFAULT_HOST}${GRAPHQL_PATH}`,
+      // The omnisdk engine (stackql v1.x) sends the request to this url when
+      // it is set, so it carries the same {host} variable as the server
+      // block: WHERE host and GITLAB_HOST must reach the wire. A literal
+      // gitlab.com here would pin every query to gitlab.com. The template
+      // also keeps the routing query string (?resource=&method=) off the
+      // wire. any-sdk ignored this field.
+      url: `https://{host}${GRAPHQL_PATH}`,
       httpVerb: 'POST',
       responseSelection: { jsonPath: responseSelectionJsonPath },
       cursor,

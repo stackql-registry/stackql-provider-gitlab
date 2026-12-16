@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_user_permissions resource in the gitlab users service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -177,6 +177,11 @@ GraphQL response envelope
     <td>If `true`, the user can perform `create_work_item` on this resource</td>
 </tr>
 <tr>
+    <td><CopyableCode code="delete_path_lock" /></td>
+    <td><code>boolean</code></td>
+    <td>If `true`, the user can perform `delete_path_lock` on this resource</td>
+</tr>
+<tr>
     <td><CopyableCode code="destroy_design" /></td>
     <td><code>boolean</code></td>
     <td>If `true`, the user can perform `destroy_design` on this resource</td>
@@ -184,12 +189,12 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="destroy_pages" /></td>
     <td><code>boolean</code></td>
-    <td>If `true`, the user can perform `destroy_pages` on this resource</td>
+    <td>Always `false`. No role has this permission.</td>
 </tr>
 <tr>
     <td><CopyableCode code="destroy_wiki" /></td>
     <td><code>boolean</code></td>
-    <td>If `true`, the user can perform `destroy_wiki` on this resource</td>
+    <td>Always `false`. No role has this permission.</td>
 </tr>
 <tr>
     <td><CopyableCode code="download_code" /></td>
@@ -436,6 +441,7 @@ create_pipeline_schedule,
 create_snippet,
 create_wiki,
 create_work_item,
+delete_path_lock,
 destroy_design,
 destroy_pages,
 destroy_wiki,

@@ -21,7 +21,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#projectsnippets
       x-stackQL-graphQL:
         id: gitlab.snippets.project_snippets.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.project.snippets.nodes[*]
@@ -168,7 +168,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#querysnippets
       x-stackQL-graphQL:
         id: gitlab.snippets.snippets.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.snippets.nodes[*]

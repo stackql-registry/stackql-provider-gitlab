@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the runners resource in the gitlab ci service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -166,6 +166,11 @@ GraphQL response envelope
     <td><code>string</code></td>
     <td>Availability of upgrades for the runner. (INVALID, NOT_AVAILABLE, AVAILABLE, RECOMMENDED)</td>
 </tr>
+<tr>
+    <td><CopyableCode code="uuid" /></td>
+    <td><code>string</code></td>
+    <td>UUID of the runner.</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -298,7 +303,8 @@ short_sha,
 status,
 tag_list,
 token_expires_at,
-upgrade_status
+upgrade_status,
+uuid
 FROM gitlab.ci.runners
 WHERE host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
 AND creator_id = '{{ creator_id }}'

@@ -23,7 +23,7 @@ A read-only SQL layer over the GitLab control plane, built on the GitLab GraphQL
 :::info[Provider Summary] 
 
 total services: __18__  
-total resources: __244__  
+total resources: __257__  
 source project: __[stackql-provider-gitlab](https://github.com/stackql-registry/stackql-provider-gitlab)__  
 
 :::

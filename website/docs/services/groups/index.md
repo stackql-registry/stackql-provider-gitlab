@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage gitlab groups resources using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ groups service documentation.
 
 :::info[Service Summary]
 
-total resources: __33__  
+total resources: __39__  
 
 :::
 
@@ -26,6 +26,7 @@ total resources: __33__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/groups/group/">group</a><br />
+<a href="/services/groups/group_achievements/">group_achievements</a><br />
 <a href="/services/groups/group_cluster_agents/">group_cluster_agents</a><br />
 <a href="/services/groups/group_contact_state_counts/">group_contact_state_counts</a><br />
 <a href="/services/groups/group_contacts/">group_contacts</a><br />
@@ -41,11 +42,11 @@ total resources: __33__
 <a href="/services/groups/group_milestones/">group_milestones</a><br />
 <a href="/services/groups/group_namespace_settings/">group_namespace_settings</a><br />
 <a href="/services/groups/group_organization_state_counts/">group_organization_state_counts</a><br />
-<a href="/services/groups/group_organizations/">group_organizations</a>
+<a href="/services/groups/group_organizations/">group_organizations</a><br />
+<a href="/services/groups/group_pages_deployments/">group_pages_deployments</a><br />
+<a href="/services/groups/group_parent/">group_parent</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/groups/group_pages_deployments/">group_pages_deployments</a><br />
-<a href="/services/groups/group_parent/">group_parent</a><br />
 <a href="/services/groups/group_pending_member_approvals/">group_pending_member_approvals</a><br />
 <a href="/services/groups/group_projects/">group_projects</a><br />
 <a href="/services/groups/group_releases/">group_releases</a><br />
@@ -53,6 +54,11 @@ total resources: __33__
 <a href="/services/groups/group_root_storage_statistics/">group_root_storage_statistics</a><br />
 <a href="/services/groups/group_saved_replies/">group_saved_replies</a><br />
 <a href="/services/groups/group_saved_reply/">group_saved_reply</a><br />
+<a href="/services/groups/group_secret/">group_secret</a><br />
+<a href="/services/groups/group_secrets/">group_secrets</a><br />
+<a href="/services/groups/group_secrets_manager/">group_secrets_manager</a><br />
+<a href="/services/groups/group_secrets_needing_rotation/">group_secrets_needing_rotation</a><br />
+<a href="/services/groups/group_secrets_permissions/">group_secrets_permissions</a><br />
 <a href="/services/groups/group_shared_groups/">group_shared_groups</a><br />
 <a href="/services/groups/group_shared_projects/">group_shared_projects</a><br />
 <a href="/services/groups/group_timelogs/">group_timelogs</a><br />

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_releases resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
     <td><a href="#parameter-sort"><code>sort</code></a></td>
-    <td>Releases belonging to projects in the group. Generated from the GitLab GraphQL schema field Group.releases (connection of Release nodes).</td>
+    <td>Releases belonging to projects in the group. Without a `limit`, `count` returns 10,001 for more than 10,000 releases. When the `group_releases_graphql_bounded_counts` feature flag is disabled, `count` without a `limit` returns the exact count. Generated from the GitLab GraphQL schema field Group.releases (connection of Release nodes).</td>
 </tr>
 </tbody>
 </table>
@@ -172,7 +172,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Releases belonging to projects in the group. Generated from the GitLab GraphQL schema field Group.releases (connection of Release nodes).
+Releases belonging to projects in the group. Without a `limit`, `count` returns 10,001 for more than 10,000 releases. When the `group_releases_graphql_bounded_counts` feature flag is disabled, `count` without a `limit` returns the exact count. Generated from the GitLab GraphQL schema field Group.releases (connection of Release nodes).
 
 ```sql
 SELECT

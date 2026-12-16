@@ -65,29 +65,30 @@ This rewrites the snapshot and the pin; the regenerated inventory and provider a
 
 Walks the `Query`, `Project` and `Group` types of the pinned schema (`provider-dev/scripts/lib/schema_walk.mjs`, the same code path the generator uses) and writes `provider-dev/config/resource_inventory.csv`: one row per candidate field with scope, host type, node type, connection or singular shape, arguments, selectable field counts, proposed service / resource / method, an estimated complexity score, and a skip reason where a field is not mappable (union or interface node types, non-Relay lists, nodes with no scalar fields, required arguments that are lists or input objects).
 
-Current inventory: 409 candidate fields, 244 mapped (138 `list`, 106 `get`), 165 skipped.
+Current inventory: 430 candidate fields, 257 mapped (145 `list`, 112 `get`), 173 skipped.
 
 ## 3. Generate the Provider (`make generate`)
 
 Emits one service doc per service into `provider-dev/openapi/src/gitlab/v00.00.00000/services/`, plus `provider.yaml`, and rewrites `provider-dev/config/all_services.csv`. Per method, from a single resolved field list: the GraphQL query text (single line, Go-template parameter and cursor splices, snake_case aliases), the `x-stackQL-graphQL` block (`page_info` cursor strategy for connections, a sentinel cursor for gets), typed OpenAPI parameters (enum values enumerated, optional filters conditionally included), and a `responses.200` schema mirroring the selection set. Every emitted query is parsed with graphql-js with optional arguments both absent and present before any file is written.
 
-Service assignment is mechanical: `SERVICE_RULES` in `lib/schema_walk.mjs` (first regex match on the resource name) plus the `overrides` map in `provider-dev/config/service_names.json`. The generated provider has 18 services and 244 resources:
+Service assignment is mechanical: `SERVICE_RULES` in `lib/schema_walk.mjs` (first regex match on the resource name) plus the `overrides` map in `provider-dev/config/service_names.json`. The generated provider has 18 services and 257 resources:
 
 | Service | Resources | Examples |
 |---|---|---|
-| `projects` | 58 | `projects`, `project`, `group_projects` (in `groups`), `project_labels`, `project_releases`, `project_environments`, `project_repository` |
-| `groups` | 33 | `groups`, `group`, `group_projects`, `group_group_members`, `group_descendant_groups`, `group_iterations` |
-| `security` | 42 | `vulnerabilities`, `group_vulnerabilities`, `project_dependencies`, `project_scan_execution_policies`, `group_compliance_frameworks` |
+| `projects` | 63 | `projects`, `project`, `group_projects` (in `groups`), `project_labels`, `project_releases`, `project_environments`, `project_repository` |
+| `groups` | 39 | `groups`, `group`, `group_projects`, `group_group_members`, `group_descendant_groups`, `group_iterations` |
+| `security` | 44 | `vulnerabilities`, `group_vulnerabilities`, `project_dependencies`, `project_scan_execution_policies`, `group_compliance_frameworks` |
 | `ci` | 32 | `project_pipelines`, `project_pipeline`, `project_jobs`, `runners`, `group_runners`, `project_ci_variables` |
 | `packages` | 16 | `group_packages`, `project_container_repositories`, `group_dependency_proxy_manifests` |
 | `analytics` | 12 | `group_value_streams`, `group_dora_performance_score_counts`, `usage_trends_measurements` |
 | `boards` | 8 | `project_boards`, `group_boards`, `board_list`, `epic_board_list` |
 | `issues` | 7 | `project_issues`, `group_issues`, `issue`, `project_issue_status_counts`, `timelogs` |
-| `merge_requests` | 7 | `project_merge_requests`, `group_merge_requests`, `merge_request` |
+| `merge_requests` | 6 | `project_merge_requests`, `group_merge_requests`, `merge_request` |
 | `users` | 6 | `current_user`, `user`, `users`, `project_user_permissions`, `todo` |
 | `admin` | 5 | `geo_node`, `license_history_entries`, `subscription_future_entries` |
 | `work_items` | 5 | `group_work_items`, `group_work_item_types`, `project_work_item_types` |
-| `duo`, `metadata` | 3 each | `ai_chat_context_presets`; `metadata`, `query_complexity`, `current_license` |
+| `duo` | 4 | `ai_chat_context_presets`, `duo_workflow_workflows`, `project_duo_workflow_events` |
+| `metadata` | 3 | `metadata`, `query_complexity`, `current_license` |
 | `ml`, `snippets`, `workspaces` | 2 each | `ml_experiment`; `snippets`, `project_snippets`; `workspaces` |
 | `audit` | 1 | `audit_event_definitions` |
 
@@ -140,7 +141,7 @@ The site publishes via GitHub Pages (`.github/workflows/prod-web-deploy.yml` on 
 
 ## Server Parameter
 
-`host` is a server variable defaulting to `gitlab.com`. The generated server URL uses an inline-regex form (`https://{host:[^/]+}`) so that dotted hostnames resolve through the any-sdk query router. It resolves from `WHERE host = 'gitlab.example.com'`, else from `GITLAB_HOST` (`x-stackQL-envVar`), else the default; `SHOW METHODS` lists `host` as required only while `GITLAB_HOST` is unset (the default still applies at query time).
+`host` is a server variable defaulting to `gitlab.com`. The generated server URL uses an inline-regex form (`https://{host:[^/]+}`) so that dotted hostnames resolve through the any-sdk query router. It resolves from `WHERE host = 'gitlab.example.com'`, else from `GITLAB_HOST` (`x-stackQL-envVar`), else the default; `SHOW METHODS` lists `host` as required only while `GITLAB_HOST` is unset (the default still applies at query time). Each method's `x-stackQL-graphQL.url` is `https://{host}/api/graphql`, bound to the same variable: stackql v1.x sends GraphQL reads to that url (NOTES.md item 4).
 
 ## Known Limitations
 

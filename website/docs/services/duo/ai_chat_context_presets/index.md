@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the ai_chat_context_presets resource in the gitlab duo service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -85,7 +85,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-question_count"><code>question_count</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-url"><code>url</code></a></td>
+    <td><a href="#parameter-foundational_agent_reference"><code>foundational_agent_reference</code></a>, <a href="#parameter-namespace_id"><code>namespace_id</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-question_count"><code>question_count</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-url"><code>url</code></a></td>
     <td>Get available GitLab Duo Chat context presets for the current user for a specific URL Generated from the GitLab GraphQL schema field Query.aiChatContextPresets (ContextPreset).</td>
 </tr>
 </tbody>
@@ -108,6 +108,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="host" /></td>
     <td><code>string</code></td>
     <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
+</tr>
+<tr id="parameter-foundational_agent_reference">
+    <td><CopyableCode code="foundational_agent_reference" /></td>
+    <td><code>string</code></td>
+    <td>Reference of the selected foundational chat agent.</td>
+</tr>
+<tr id="parameter-namespace_id">
+    <td><CopyableCode code="namespace_id" /></td>
+    <td><code>string</code></td>
+    <td>Global ID of the namespace the user is acting on.</td>
 </tr>
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
@@ -150,6 +160,8 @@ ai_resource_data,
 questions
 FROM gitlab.duo.ai_chat_context_presets
 WHERE host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
+AND foundational_agent_reference = '{{ foundational_agent_reference }}'
+AND namespace_id = '{{ namespace_id }}'
 AND project_id = '{{ project_id }}'
 AND question_count = '{{ question_count }}'
 AND resource_id = '{{ resource_id }}'

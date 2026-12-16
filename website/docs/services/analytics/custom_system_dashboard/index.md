@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the custom_system_dashboard resource in the gitlab analytics service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -75,6 +75,11 @@ GraphQL response envelope
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td>Optional summary or purpose of the dashboard.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="errors" /></td>
+    <td><code>array</code></td>
+    <td></td>
 </tr>
 <tr>
     <td><CopyableCode code="slug" /></td>
@@ -161,6 +166,7 @@ name,
 config,
 created_at,
 description,
+errors,
 slug,
 system
 FROM gitlab.analytics.custom_system_dashboard

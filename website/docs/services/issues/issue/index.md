@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the issue resource in the gitlab issues service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -192,11 +192,6 @@ GraphQL response envelope
     <td>Internal reference of the issue. Returned in shortened format by default.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="relative_position" /></td>
-    <td><code>integer</code></td>
-    <td>Relative position of the issue (used for positioning in epic tree and issue boards).</td>
-</tr>
-<tr>
     <td><CopyableCode code="severity" /></td>
     <td><code>string</code></td>
     <td>Severity level of the incident. (UNKNOWN, LOW, MEDIUM, HIGH, CRITICAL)</td>
@@ -205,6 +200,11 @@ GraphQL response envelope
     <td><CopyableCode code="sla_due_at" /></td>
     <td><code>string</code></td>
     <td>Timestamp of when the issue SLA expires.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="start_date" /></td>
+    <td><code>string</code></td>
+    <td>Start date of the issue.</td>
 </tr>
 <tr>
     <td><CopyableCode code="state" /></td>
@@ -219,7 +219,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="subscribed" /></td>
     <td><code>boolean</code></td>
-    <td>Indicates the currently logged in user is subscribed to the issue.</td>
+    <td>Indicates the currently logged in user is subscribed to the issue. Requests that resolve the `participants` and `subscribed` fields more than 20 times in total count toward a rate limit. When the `graphql_participant_fields_rate_limit` feature flag is disabled, requests over the limit are only logged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="time_estimate" /></td>
@@ -374,9 +374,9 @@ merge_requests_count,
 milestone,
 moved,
 reference,
-relative_position,
 severity,
 sla_due_at,
+start_date,
 state,
 status_page_published_incident,
 subscribed,

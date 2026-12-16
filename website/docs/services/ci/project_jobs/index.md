@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_jobs resource in the gitlab ci service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -60,6 +60,16 @@ GraphQL response envelope
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Name of the job.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="user_id" /></td>
+    <td><code>string</code></td>
+    <td>Global ID of the user who created the job, or who last played it.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="expanded_environment_name" /></td>
+    <td><code>string</code></td>
+    <td>Variable-expanded name of the environment the job is configured to deploy to, recorded when the pipeline was created. Null when the job does not declare an environment, or when no name was recorded for it.</td>
 </tr>
 <tr>
     <td><CopyableCode code="ref_name" /></td>
@@ -135,6 +145,11 @@ GraphQL response envelope
     <td><CopyableCode code="finished_at" /></td>
     <td><code>string</code></td>
     <td>When a job has finished running.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="job_description" /></td>
+    <td><code>string</code></td>
+    <td>Description of the job from the `description` keyword in the CI/CD configuration. Null when the job has none, or when it is not a build or a bridge.</td>
 </tr>
 <tr>
     <td><CopyableCode code="kind" /></td>
@@ -333,6 +348,8 @@ Jobs of a project. This field can only be resolved for one project in any single
 SELECT
 id,
 name,
+user_id,
+expanded_environment_name,
 ref_name,
 active,
 allow_failure,
@@ -348,6 +365,7 @@ erased_at,
 exit_code,
 failure_message,
 finished_at,
+job_description,
 kind,
 manual_job,
 play_path,

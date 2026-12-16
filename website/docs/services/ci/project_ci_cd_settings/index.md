@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_ci_cd_settings resource in the gitlab ci service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -94,7 +94,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="merge_train_enforcement" /></td>
     <td><code>string</code></td>
-    <td>Merge train enforcement level for the project. Ignored unless the `merge_train_enforcement` feature flag is enabled. (ALLOW_BYPASS, ENFORCE_FOR_ALL_USERS, ENFORCE_WITH_OWNER_OVERRIDE)</td>
+    <td>Merge train enforcement level for the project. (ALLOW_BYPASS, ENFORCE_FOR_ALL_USERS, ENFORCE_WITH_OWNER_OVERRIDE)</td>
 </tr>
 <tr>
     <td><CopyableCode code="merge_trains_enabled" /></td>

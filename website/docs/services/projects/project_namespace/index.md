@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_namespace resource in the gitlab projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -65,6 +65,11 @@ GraphQL response envelope
     <td><CopyableCode code="full_name" /></td>
     <td><code>string</code></td>
     <td>Full name of the namespace.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="achievements_path" /></td>
+    <td><code>string</code></td>
+    <td>Path for the namespace's achievements. Returns `null` if the namespace is not a group.</td>
 </tr>
 <tr>
     <td><CopyableCode code="actual_repository_size_limit" /></td>
@@ -152,6 +157,11 @@ GraphQL response envelope
     <td>Visibility of the namespace.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="web_path" /></td>
+    <td><code>string</code></td>
+    <td>Path of the namespace relative to the instance root.</td>
+</tr>
+<tr>
     <td><CopyableCode code="web_url" /></td>
     <td><code>string</code></td>
     <td>URL of the namespace.</td>
@@ -229,6 +239,7 @@ SELECT
 id,
 name,
 full_name,
+achievements_path,
 actual_repository_size_limit,
 actual_size_limit,
 additional_purchased_storage_size,
@@ -246,6 +257,7 @@ storage_size_limit,
 total_repository_size,
 total_repository_size_excess,
 visibility,
+web_path,
 web_url
 FROM gitlab.projects.project_namespace
 WHERE full_path = '{{ full_path }}' -- required

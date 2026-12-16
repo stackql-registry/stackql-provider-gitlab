@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_compliance_frameworks resource in the gitlab security service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -85,6 +85,11 @@ GraphQL response envelope
     <td><CopyableCode code="edit_path" /></td>
     <td><code>string</code></td>
     <td>Web UI path to edit the compliance framework.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="namespace" /></td>
+    <td><code>object</code></td>
+    <td>Namespace identity (id, full_path, name)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -183,6 +188,7 @@ color,
 default_,
 description,
 edit_path,
+namespace,
 updated_at
 FROM gitlab.security.group_compliance_frameworks
 WHERE full_path = '{{ full_path }}' -- required
