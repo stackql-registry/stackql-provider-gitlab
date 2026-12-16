@@ -12,6 +12,7 @@ description: Query GitLab projects, groups, users, issues, merge requests, pipel
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
