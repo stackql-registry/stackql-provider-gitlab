@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_path_locks resource in the gitlab projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -57,6 +57,11 @@ GraphQL response envelope
     <td>ID of the path lock.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="created_at" /></td>
+    <td><code>string</code></td>
+    <td>Timestamp of when the path was locked.</td>
+</tr>
+<tr>
     <td><CopyableCode code="path" /></td>
     <td><code>string</code></td>
     <td>Locked path.</td>
@@ -90,7 +95,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td></td>
+    <td><a href="#parameter-path"><code>path</code></a></td>
     <td>The project's path locks. Generated from the GitLab GraphQL schema field Project.pathLocks (connection of PathLock nodes).</td>
 </tr>
 </tbody>
@@ -119,6 +124,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
 </tr>
+<tr id="parameter-path">
+    <td><CopyableCode code="path" /></td>
+    <td><code>string</code></td>
+    <td>Return only locks on the path, its parent directories, or paths under it.</td>
+</tr>
 </tbody>
 </table>
 
@@ -137,11 +147,13 @@ The project's path locks. Generated from the GitLab GraphQL schema field Project
 ```sql
 SELECT
 id,
+created_at,
 path,
 user
 FROM gitlab.projects.project_path_locks
 WHERE full_path = '{{ full_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
+AND path = '{{ path }}'
 ;
 ```
 </TabItem>

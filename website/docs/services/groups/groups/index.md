@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the groups resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -67,6 +67,11 @@ GraphQL response envelope
     <td>Full name of the group.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="achievements_path" /></td>
+    <td><code>string</code></td>
+    <td>Path for the namespace's achievements. Returns `null` if the namespace is not a group.</td>
+</tr>
+<tr>
     <td><CopyableCode code="actual_repository_size_limit" /></td>
     <td><code>number</code></td>
     <td>Size limit for repositories in the namespace in bytes. This limit only applies to namespaces under Project limit enforcement.</td>
@@ -114,7 +119,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="billable_members_count" /></td>
     <td><code>integer</code></td>
-    <td>Number of billable users in the group.</td>
+    <td>Number of billable users in the group. Rate-limited for each user and top-level group. Each group in a query counts as one request. When the `enforce_billed_users_scan_rate_limits` feature flag is enabled, requests over the limit return `null` and an error. When the flag is disabled, requests are only logged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="contains_locked_projects" /></td>
@@ -335,7 +340,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-active"><code>active</code></a>, <a href="#parameter-all_available"><code>all_available</code></a>, <a href="#parameter-marked_for_deletion_on"><code>marked_for_deletion_on</code></a>, <a href="#parameter-owned_only"><code>owned_only</code></a>, <a href="#parameter-parent_path"><code>parent_path</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-top_level_only"><code>top_level_only</code></a></td>
+    <td><a href="#parameter-active"><code>active</code></a>, <a href="#parameter-aimed_for_deletion"><code>aimed_for_deletion</code></a>, <a href="#parameter-all_available"><code>all_available</code></a>, <a href="#parameter-include_subgroups"><code>include_subgroups</code></a>, <a href="#parameter-marked_for_deletion_on"><code>marked_for_deletion_on</code></a>, <a href="#parameter-owned_only"><code>owned_only</code></a>, <a href="#parameter-parent_path"><code>parent_path</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-top_level_only"><code>top_level_only</code></a>, <a href="#parameter-visibility_level"><code>visibility_level</code></a></td>
     <td>Find groups. Generated from the GitLab GraphQL schema field Query.groups (connection of Group nodes).</td>
 </tr>
 </tbody>
@@ -364,10 +369,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td>When `nil` (default value), returns all groups. When `true`, returns only groups that are not pending deletion. When `false`, only returns groups that are pending deletion.</td>
 </tr>
+<tr id="parameter-aimed_for_deletion">
+    <td><CopyableCode code="aimed_for_deletion" /></td>
+    <td><code>boolean</code></td>
+    <td>Filter groups that are marked for deletion.</td>
+</tr>
 <tr id="parameter-all_available">
     <td><CopyableCode code="all_available" /></td>
     <td><code>boolean</code></td>
     <td>When `true`, returns all accessible groups. When `false`, returns only groups where the user is a member. Unauthenticated requests always return all public groups. The `owned_only` argument takes precedence. </td>
+</tr>
+<tr id="parameter-include_subgroups">
+    <td><CopyableCode code="include_subgroups" /></td>
+    <td><code>boolean</code></td>
+    <td>Include descendant groups of the group given in `parentPath`. Ignored unless `parentPath` is also provided.</td>
 </tr>
 <tr id="parameter-marked_for_deletion_on">
     <td><CopyableCode code="marked_for_deletion_on" /></td>
@@ -392,12 +407,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>Sort order of results. Format: `&lt;field_name&gt;_&lt;sort_direction&gt;`, for example: `id_desc` or `name_asc`</td>
+    <td>Sort order of results. Format: `&lt;field_name&gt;_&lt;sort_direction&gt;`, for example: `id_desc` or `name_asc`. Use `similarity` to rank results by closeness to `search`. `similarity` applies only when `search` is given and results are already scoped to the current user's memberships, such as with `ownedOnly: true` or `allAvailable: false`. Filtering by `visibilityLevel` to public or internal groups only disables `similarity`, because the results are then no longer scoped by membership. Results fall back to `id_desc` when `similarity` does not apply.</td>
 </tr>
 <tr id="parameter-top_level_only">
     <td><CopyableCode code="top_level_only" /></td>
     <td><code>boolean</code></td>
     <td>Only include top-level groups.</td>
+</tr>
+<tr id="parameter-visibility_level">
+    <td><CopyableCode code="visibility_level" /></td>
+    <td><code>string</code></td>
+    <td>Filter groups by visibility level.</td>
 </tr>
 </tbody>
 </table>
@@ -419,6 +439,7 @@ SELECT
 id,
 name,
 full_name,
+achievements_path,
 actual_repository_size_limit,
 actual_size_limit,
 additional_purchased_storage_size,
@@ -471,13 +492,16 @@ web_url
 FROM gitlab.groups.groups
 WHERE host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
 AND active = '{{ active }}'
+AND aimed_for_deletion = '{{ aimed_for_deletion }}'
 AND all_available = '{{ all_available }}'
+AND include_subgroups = '{{ include_subgroups }}'
 AND marked_for_deletion_on = '{{ marked_for_deletion_on }}'
 AND owned_only = '{{ owned_only }}'
 AND parent_path = '{{ parent_path }}'
 AND search = '{{ search }}'
 AND sort = '{{ sort }}'
 AND top_level_only = '{{ top_level_only }}'
+AND visibility_level = '{{ visibility_level }}'
 ;
 ```
 </TabItem>

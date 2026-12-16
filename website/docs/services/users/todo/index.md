@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the todo resource in the gitlab users service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -59,7 +59,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="action" /></td>
     <td><code>string</code></td>
-    <td>Action of the to-do item. (assigned, review_requested, mentioned, build_failed, marked, approval_required, unmergeable, directly_addressed, member_access_requested, review_submitted, ssh_key_expired, ssh_key_expiring_soon, merge_train_removed, okr_checkin_requested, added_approver, duo_pro_access_granted, duo_enterprise_access_granted, duo_core_access_granted, duo_workflow_input_required)</td>
+    <td>Action of the to-do item. (assigned, review_requested, mentioned, build_failed, marked, approval_required, unmergeable, directly_addressed, member_access_requested, review_submitted, review_approved, review_changes_requested, ssh_key_expired, ssh_key_expiring_soon, transfer_failed, merge_train_removed, okr_checkin_requested, added_approver, duo_pro_access_granted, duo_enterprise_access_granted, duo_core_access_granted, duo_workflow_input_required, orbit_access_granted)</td>
 </tr>
 <tr>
     <td><CopyableCode code="author" /></td>
@@ -110,6 +110,16 @@ GraphQL response envelope
     <td><CopyableCode code="target_url" /></td>
     <td><code>string</code></td>
     <td>URL of the to-do item target.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="transfer_failed_retry_url" /></td>
+    <td><code>string</code></td>
+    <td>URL that retries a transfer-failed to-do item.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="transfer_failure_reason" /></td>
+    <td><code>string</code></td>
+    <td>Reason the transfer failed, for a transfer-failed to-do item.</td>
 </tr>
 </tbody>
 </table>
@@ -192,7 +202,9 @@ project,
 snoozed_until,
 state,
 target_type,
-target_url
+target_url,
+transfer_failed_retry_url,
+transfer_failure_reason
 FROM gitlab.users.todo
 WHERE id = '{{ id }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)

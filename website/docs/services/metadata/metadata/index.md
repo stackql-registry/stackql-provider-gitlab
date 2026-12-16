@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the metadata resource in the gitlab metadata service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -55,6 +55,11 @@ GraphQL response envelope
     <td><CopyableCode code="enterprise" /></td>
     <td><code>boolean</code></td>
     <td>Enterprise edition.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="plan" /></td>
+    <td><code>string</code></td>
+    <td>Plan of the license the instance runs under, for example, `premium` or `ultimate`. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. Null where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.</td>
 </tr>
 <tr>
     <td><CopyableCode code="revision" /></td>
@@ -132,6 +137,7 @@ Metadata about GitLab. Generated from the GitLab GraphQL schema field Query.meta
 ```sql
 SELECT
 enterprise,
+plan,
 revision,
 version
 FROM gitlab.metadata.metadata

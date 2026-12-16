@@ -1,15 +1,15 @@
 --- 
-title: project_merge_request_violations
+title: group_secrets
 hide_title: false
 hide_table_of_contents: false
 keywords:
-  - project_merge_request_violations
-  - merge_requests
+  - group_secrets
+  - groups
   - gitlab
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_secrets resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -19,13 +19,13 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Gets or lists a <code>project_merge_request_violations</code> resource.
+Gets or lists a <code>group_secrets</code> resource.
 
 ## Overview
 <table><tbody>
-<tr><td><b>Name</b></td><td><CopyableCode code="project_merge_request_violations" /></td></tr>
+<tr><td><b>Name</b></td><td><CopyableCode code="group_secrets" /></td></tr>
 <tr><td><b>Type</b></td><td>Resource</td></tr>
-<tr><td><b>Id</b></td><td><CopyableCode code="gitlab.merge_requests.project_merge_request_violations" /></td></tr>
+<tr><td><b>Id</b></td><td><CopyableCode code="gitlab.groups.group_secrets" /></td></tr>
 </tbody></table>
 
 ## Fields
@@ -52,19 +52,44 @@ GraphQL response envelope
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="id" /></td>
+    <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Compliance violation ID.</td>
+    <td>Name of the group secret.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="reason" /></td>
+    <td><CopyableCode code="created_at" /></td>
     <td><code>string</code></td>
-    <td>Reason the compliance violation occurred. (APPROVED_BY_MERGE_REQUEST_AUTHOR, APPROVED_BY_COMMITTER, APPROVED_BY_INSUFFICIENT_USERS)</td>
+    <td>Timestamp when the secret creation started.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="severity_level" /></td>
+    <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Severity of the compliance violation. (INFO, LOW, MEDIUM, HIGH, CRITICAL)</td>
+    <td>Description of the group secret.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="environment" /></td>
+    <td><code>string</code></td>
+    <td>Environments that can access the secret. Null if the secret's metadata was never written.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="group_" /></td>
+    <td><code>object</code></td>
+    <td>Group identity (id, full_path, name)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadata_version" /></td>
+    <td><code>integer</code></td>
+    <td>Current metadata version of the group secret.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="protected" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether the secret is only accessible from protected branches.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="status" /></td>
+    <td><code>string</code></td>
+    <td>Computed lifecycle status of the secret, based on timestamps. (COMPLETED, CREATE_STALE, UPDATE_STALE, CREATE_IN_PROGRESS, UPDATE_IN_PROGRESS)</td>
 </tr>
 </tbody>
 </table>
@@ -89,9 +114,9 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-sort"><code>sort</code></a></td>
-    <td>Compliance violations reported on merge requests merged within the project. Generated from the GitLab GraphQL schema field Project.mergeRequestViolations (connection of ComplianceViolation nodes).</td>
+    <td><a href="#parameter-group_path"><code>group_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
+    <td></td>
+    <td>List group secrets. Generated from the GitLab GraphQL schema field Query.groupSecrets (connection of GroupSecret nodes).</td>
 </tr>
 </tbody>
 </table>
@@ -109,20 +134,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-full_path">
-    <td><CopyableCode code="full_path" /></td>
+<tr id="parameter-group_path">
+    <td><CopyableCode code="group_path" /></td>
     <td><code>string</code></td>
-    <td>Full path of the project, for example gitlab-org/gitlab</td>
+    <td>Group the secrets belong to.</td>
 </tr>
 <tr id="parameter-host">
     <td><CopyableCode code="host" /></td>
     <td><code>string</code></td>
     <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
-</tr>
-<tr id="parameter-sort">
-    <td><CopyableCode code="sort" /></td>
-    <td><code>string</code></td>
-    <td>List compliance violations by sort order.</td>
 </tr>
 </tbody>
 </table>
@@ -137,17 +157,21 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Compliance violations reported on merge requests merged within the project. Generated from the GitLab GraphQL schema field Project.mergeRequestViolations (connection of ComplianceViolation nodes).
+List group secrets. Generated from the GitLab GraphQL schema field Query.groupSecrets (connection of GroupSecret nodes).
 
 ```sql
 SELECT
-id,
-reason,
-severity_level
-FROM gitlab.merge_requests.project_merge_request_violations
-WHERE full_path = '{{ full_path }}' -- required
+name,
+created_at,
+description,
+environment,
+group_,
+metadata_version,
+protected,
+status
+FROM gitlab.groups.group_secrets
+WHERE group_path = '{{ group_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
-AND sort = '{{ sort }}'
 ;
 ```
 </TabItem>

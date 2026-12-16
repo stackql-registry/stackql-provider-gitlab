@@ -15,9 +15,10 @@
 //   - bearer auth header, and the wire path stripped of the routing query
 //     string
 //
-// The provider declares 'https://{host}'; the mock is plain HTTP, so the
-// runner materializes a test registry copy with the server url switched to
-// 'http://{host}'. Everything else is byte-identical to the generated docs.
+// The provider declares 'https://{host}' (server url and x-stackQL-graphQL
+// url); the mock is plain HTTP, so the runner materializes a test registry
+// copy with both switched to 'http://{host}'. Everything else is
+// byte-identical to the generated docs.
 //
 // Requires a stackql binary: $STACKQL, ./stackql(.exe), or 'stackql' on PATH.
 //
@@ -50,7 +51,7 @@ cpSync(srcRegistry, tmpRoot, { recursive: true });
 const servicesDir = path.join(tmpRoot, 'src', 'gitlab', 'v00.00.00000', 'services');
 for (const f of readdirSync(servicesDir)) {
   const p = path.join(servicesDir, f);
-  writeFileSync(p, readFileSync(p, 'utf8').replace('url: https://{host', 'url: http://{host'));
+  writeFileSync(p, readFileSync(p, 'utf8').replaceAll('url: https://{host', 'url: http://{host'));
 }
 const regPath = tmpRoot.split(path.sep).join('/');
 const registry = JSON.stringify({

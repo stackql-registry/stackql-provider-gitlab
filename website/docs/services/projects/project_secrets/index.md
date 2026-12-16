@@ -1,15 +1,15 @@
 --- 
-title: group_merge_request_violations
+title: project_secrets
 hide_title: false
 hide_table_of_contents: false
 keywords:
-  - group_merge_request_violations
-  - merge_requests
+  - project_secrets
+  - projects
   - gitlab
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_secrets resource in the gitlab projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -19,13 +19,13 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Gets or lists a <code>group_merge_request_violations</code> resource.
+Gets or lists a <code>project_secrets</code> resource.
 
 ## Overview
 <table><tbody>
-<tr><td><b>Name</b></td><td><CopyableCode code="group_merge_request_violations" /></td></tr>
+<tr><td><b>Name</b></td><td><CopyableCode code="project_secrets" /></td></tr>
 <tr><td><b>Type</b></td><td>Resource</td></tr>
-<tr><td><b>Id</b></td><td><CopyableCode code="gitlab.merge_requests.group_merge_request_violations" /></td></tr>
+<tr><td><b>Id</b></td><td><CopyableCode code="gitlab.projects.project_secrets" /></td></tr>
 </tbody></table>
 
 ## Fields
@@ -52,19 +52,44 @@ GraphQL response envelope
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="id" /></td>
+    <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
-    <td>Compliance violation ID.</td>
+    <td>Name of the project secret.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="reason" /></td>
+    <td><CopyableCode code="branch" /></td>
     <td><code>string</code></td>
-    <td>Reason the compliance violation occurred. (APPROVED_BY_MERGE_REQUEST_AUTHOR, APPROVED_BY_COMMITTER, APPROVED_BY_INSUFFICIENT_USERS)</td>
+    <td>Branches that can access the secret. Null if the secret's metadata was never written.</td>
 </tr>
 <tr>
-    <td><CopyableCode code="severity_level" /></td>
+    <td><CopyableCode code="created_at" /></td>
     <td><code>string</code></td>
-    <td>Severity of the compliance violation. (INFO, LOW, MEDIUM, HIGH, CRITICAL)</td>
+    <td>Timestamp when the secret creation started.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="description" /></td>
+    <td><code>string</code></td>
+    <td>Description of the project secret.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="environment" /></td>
+    <td><code>string</code></td>
+    <td>Environments that can access the secret. Null if the secret's metadata was never written.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="metadata_version" /></td>
+    <td><code>integer</code></td>
+    <td>Current metadata version of the project secret.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="project" /></td>
+    <td><code>object</code></td>
+    <td>Project identity (id, full_path, name)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="status" /></td>
+    <td><code>string</code></td>
+    <td>Computed lifecycle status of the secret, based on timestamps. (COMPLETED, CREATE_STALE, UPDATE_STALE, CREATE_IN_PROGRESS, UPDATE_IN_PROGRESS)</td>
 </tr>
 </tbody>
 </table>
@@ -89,9 +114,9 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-sort"><code>sort</code></a></td>
-    <td>Compliance violations reported on merge requests merged within the group. Generated from the GitLab GraphQL schema field Group.mergeRequestViolations (connection of ComplianceViolation nodes).</td>
+    <td><a href="#parameter-project_path"><code>project_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
+    <td></td>
+    <td>List project secrets. Generated from the GitLab GraphQL schema field Query.projectSecrets (connection of ProjectSecret nodes).</td>
 </tr>
 </tbody>
 </table>
@@ -109,20 +134,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
-<tr id="parameter-full_path">
-    <td><CopyableCode code="full_path" /></td>
-    <td><code>string</code></td>
-    <td>Full path of the group, for example gitlab-org</td>
-</tr>
 <tr id="parameter-host">
     <td><CopyableCode code="host" /></td>
     <td><code>string</code></td>
     <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
 </tr>
-<tr id="parameter-sort">
-    <td><CopyableCode code="sort" /></td>
+<tr id="parameter-project_path">
+    <td><CopyableCode code="project_path" /></td>
     <td><code>string</code></td>
-    <td>List compliance violations by sort order.</td>
+    <td>Project the secrets belong to.</td>
 </tr>
 </tbody>
 </table>
@@ -137,17 +157,21 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Compliance violations reported on merge requests merged within the group. Generated from the GitLab GraphQL schema field Group.mergeRequestViolations (connection of ComplianceViolation nodes).
+List project secrets. Generated from the GitLab GraphQL schema field Query.projectSecrets (connection of ProjectSecret nodes).
 
 ```sql
 SELECT
-id,
-reason,
-severity_level
-FROM gitlab.merge_requests.group_merge_request_violations
-WHERE full_path = '{{ full_path }}' -- required
+name,
+branch,
+created_at,
+description,
+environment,
+metadata_version,
+project,
+status
+FROM gitlab.projects.project_secrets
+WHERE project_path = '{{ project_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
-AND sort = '{{ sort }}'
 ;
 ```
 </TabItem>

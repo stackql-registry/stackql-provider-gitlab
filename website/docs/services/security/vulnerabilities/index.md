@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the vulnerabilities resource in the gitlab security service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -62,6 +62,11 @@ GraphQL response envelope
     <td>Name or title of the object.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="ai_explanation_available" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether the type of vulnerability can be explained with AI.</td>
+</tr>
+<tr>
     <td><CopyableCode code="ai_resolution_available" /></td>
     <td><code>boolean</code></td>
     <td>Indicates whether the type of vulnerability can be resolved with AI.</td>
@@ -97,6 +102,11 @@ GraphQL response envelope
     <td>Timestamp of when the vulnerability state was changed to dismissed.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="due_date" /></td>
+    <td><code>string</code></td>
+    <td>Vulnerability finding due date.</td>
+</tr>
+<tr>
     <td><CopyableCode code="false_positive" /></td>
     <td><code>boolean</code></td>
     <td>Indicates whether the vulnerability is a false positive.</td>
@@ -105,6 +115,11 @@ GraphQL response envelope
     <td><CopyableCode code="has_remediations" /></td>
     <td><code>boolean</code></td>
     <td>Indicates whether there is a remediation available for the vulnerability.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="malware" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether the vulnerability is associated with a malware package. Returns `true` if a malware package is identified. Returns `false` if the package is not a malware package.</td>
 </tr>
 <tr>
     <td><CopyableCode code="present_on_default_branch" /></td>
@@ -215,7 +230,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-has_ai_resolution"><code>has_ai_resolution</code></a>, <a href="#parameter-has_issues"><code>has_issues</code></a>, <a href="#parameter-has_merge_request"><code>has_merge_request</code></a>, <a href="#parameter-has_remediations"><code>has_remediations</code></a>, <a href="#parameter-has_resolution"><code>has_resolution</code></a>, <a href="#parameter-identifier_name"><code>identifier_name</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
+    <td><a href="#parameter-has_ai_resolution"><code>has_ai_resolution</code></a>, <a href="#parameter-has_issues"><code>has_issues</code></a>, <a href="#parameter-has_merge_request"><code>has_merge_request</code></a>, <a href="#parameter-has_remediations"><code>has_remediations</code></a>, <a href="#parameter-has_resolution"><code>has_resolution</code></a>, <a href="#parameter-identifier_name"><code>identifier_name</code></a>, <a href="#parameter-malware"><code>malware</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
     <td>Vulnerabilities reported on projects on the current user's instance security dashboard. Generated from the GitLab GraphQL schema field Query.vulnerabilities (connection of Vulnerability nodes).</td>
 </tr>
 </tbody>
@@ -269,6 +284,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter vulnerabilities by identifier name. Ignored when applied on instance security dashboard queries.</td>
 </tr>
+<tr id="parameter-malware">
+    <td><CopyableCode code="malware" /></td>
+    <td><code>boolean</code></td>
+    <td>Filter vulnerabilities by malware status. When true, returns only malware vulnerabilities (identified by GLAM-* identifiers). When false, returns only non-malware vulnerabilities. To use this argument, you must have advanced search configured and advanced vulnerability management set up. Not supported on Instance Security Dashboard queries. Cannot be combined with `trackedRefsScope: ALL_REFS` or with `trackedRefIds` referring to a non-default-branch ref.</td>
+</tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
@@ -293,6 +313,7 @@ Vulnerabilities reported on projects on the current user's instance security das
 SELECT
 id,
 name,
+ai_explanation_available,
 ai_resolution_available,
 ai_resolution_enabled,
 confirmed_at,
@@ -300,8 +321,10 @@ description,
 detected_at,
 dismissal_reason,
 dismissed_at,
+due_date,
 false_positive,
 has_remediations,
+malware,
 present_on_default_branch,
 project,
 removed_from_code,
@@ -327,6 +350,7 @@ AND has_merge_request = '{{ has_merge_request }}'
 AND has_remediations = '{{ has_remediations }}'
 AND has_resolution = '{{ has_resolution }}'
 AND identifier_name = '{{ identifier_name }}'
+AND malware = '{{ malware }}'
 AND sort = '{{ sort }}'
 ;
 ```

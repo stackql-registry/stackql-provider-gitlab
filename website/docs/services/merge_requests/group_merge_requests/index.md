@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_merge_requests resource in the gitlab merge_requests service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -204,7 +204,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="merge_after" /></td>
     <td><code>string</code></td>
-    <td>Date after which the merge request can be merged.</td>
+    <td>Date and time after which the merge request can be merged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="merge_commit_sha" /></td>
@@ -245,6 +245,11 @@ GraphQL response envelope
     <td><CopyableCode code="prepared_at" /></td>
     <td><code>string</code></td>
     <td>Timestamp of when the merge request was prepared.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preparing" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates if the merge request diff is still being created.</td>
 </tr>
 <tr>
     <td><CopyableCode code="project" /></td>
@@ -315,11 +320,6 @@ GraphQL response envelope
     <td><CopyableCode code="target_branch" /></td>
     <td><code>string</code></td>
     <td>Target branch of the merge request.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="target_branch_exists" /></td>
-    <td><code>boolean</code></td>
-    <td>Indicates if the target branch of the merge request exists.</td>
 </tr>
 <tr>
     <td><CopyableCode code="target_branch_path" /></td>
@@ -395,7 +395,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-assignee_username"><code>assignee_username</code></a>, <a href="#parameter-assignee_wildcard_id"><code>assignee_wildcard_id</code></a>, <a href="#parameter-author_username"><code>author_username</code></a>, <a href="#parameter-closed_after"><code>closed_after</code></a>, <a href="#parameter-closed_before"><code>closed_before</code></a>, <a href="#parameter-created_after"><code>created_after</code></a>, <a href="#parameter-created_before"><code>created_before</code></a>, <a href="#parameter-deployed_after"><code>deployed_after</code></a>, <a href="#parameter-deployed_before"><code>deployed_before</code></a>, <a href="#parameter-deployment_id"><code>deployment_id</code></a>, <a href="#parameter-draft"><code>draft</code></a>, <a href="#parameter-environment_name"><code>environment_name</code></a>, <a href="#parameter-include_archived"><code>include_archived</code></a>, <a href="#parameter-include_subgroups"><code>include_subgroups</code></a>, <a href="#parameter-merged_after"><code>merged_after</code></a>, <a href="#parameter-merged_before"><code>merged_before</code></a>, <a href="#parameter-merged_by"><code>merged_by</code></a>, <a href="#parameter-milestone_title"><code>milestone_title</code></a>, <a href="#parameter-milestone_wildcard_id"><code>milestone_wildcard_id</code></a>, <a href="#parameter-my_reaction_emoji"><code>my_reaction_emoji</code></a>, <a href="#parameter-release_tag"><code>release_tag</code></a>, <a href="#parameter-reviewer_username"><code>reviewer_username</code></a>, <a href="#parameter-reviewer_wildcard_id"><code>reviewer_wildcard_id</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-state"><code>state</code></a>, <a href="#parameter-subscribed"><code>subscribed</code></a>, <a href="#parameter-updated_after"><code>updated_after</code></a>, <a href="#parameter-updated_before"><code>updated_before</code></a></td>
+    <td><a href="#parameter-assignee_username"><code>assignee_username</code></a>, <a href="#parameter-assignee_wildcard_id"><code>assignee_wildcard_id</code></a>, <a href="#parameter-author_username"><code>author_username</code></a>, <a href="#parameter-closed_after"><code>closed_after</code></a>, <a href="#parameter-closed_before"><code>closed_before</code></a>, <a href="#parameter-created_after"><code>created_after</code></a>, <a href="#parameter-created_before"><code>created_before</code></a>, <a href="#parameter-deployed_after"><code>deployed_after</code></a>, <a href="#parameter-deployed_before"><code>deployed_before</code></a>, <a href="#parameter-deployment_id"><code>deployment_id</code></a>, <a href="#parameter-draft"><code>draft</code></a>, <a href="#parameter-environment_name"><code>environment_name</code></a>, <a href="#parameter-include_archived"><code>include_archived</code></a>, <a href="#parameter-include_subgroups"><code>include_subgroups</code></a>, <a href="#parameter-merged_after"><code>merged_after</code></a>, <a href="#parameter-merged_before"><code>merged_before</code></a>, <a href="#parameter-merged_by"><code>merged_by</code></a>, <a href="#parameter-milestone_title"><code>milestone_title</code></a>, <a href="#parameter-milestone_wildcard_id"><code>milestone_wildcard_id</code></a>, <a href="#parameter-my_reaction_emoji"><code>my_reaction_emoji</code></a>, <a href="#parameter-release_tag"><code>release_tag</code></a>, <a href="#parameter-review_state"><code>review_state</code></a>, <a href="#parameter-reviewer_username"><code>reviewer_username</code></a>, <a href="#parameter-reviewer_wildcard_id"><code>reviewer_wildcard_id</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-state"><code>state</code></a>, <a href="#parameter-subscribed"><code>subscribed</code></a>, <a href="#parameter-updated_after"><code>updated_after</code></a>, <a href="#parameter-updated_before"><code>updated_before</code></a></td>
     <td>Merge requests for projects in this group. Generated from the GitLab GraphQL schema field Group.mergeRequests (connection of MergeRequest nodes).</td>
 </tr>
 </tbody>
@@ -529,6 +529,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter by release tag.</td>
 </tr>
+<tr id="parameter-review_state">
+    <td><CopyableCode code="review_state" /></td>
+    <td><code>string</code></td>
+    <td>Reviewer state of the merge request.</td>
+</tr>
 <tr id="parameter-reviewer_username">
     <td><CopyableCode code="reviewer_username" /></td>
     <td><code>string</code></td>
@@ -625,6 +630,7 @@ mergeable,
 merged_at,
 milestone,
 prepared_at,
+preparing,
 project,
 rebase_commit_sha,
 reference,
@@ -639,7 +645,6 @@ squash_read_only,
 state,
 supports_lock_on_merge,
 target_branch,
-target_branch_exists,
 target_branch_path,
 time_estimate,
 title,
@@ -674,6 +679,7 @@ AND milestone_title = '{{ milestone_title }}'
 AND milestone_wildcard_id = '{{ milestone_wildcard_id }}'
 AND my_reaction_emoji = '{{ my_reaction_emoji }}'
 AND release_tag = '{{ release_tag }}'
+AND review_state = '{{ review_state }}'
 AND reviewer_username = '{{ reviewer_username }}'
 AND reviewer_wildcard_id = '{{ reviewer_wildcard_id }}'
 AND search = '{{ search }}'

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_descendant_groups resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -67,6 +67,11 @@ GraphQL response envelope
     <td>Full name of the group.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="achievements_path" /></td>
+    <td><code>string</code></td>
+    <td>Path for the namespace's achievements. Returns `null` if the namespace is not a group.</td>
+</tr>
+<tr>
     <td><CopyableCode code="actual_repository_size_limit" /></td>
     <td><code>number</code></td>
     <td>Size limit for repositories in the namespace in bytes. This limit only applies to namespaces under Project limit enforcement.</td>
@@ -114,7 +119,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="billable_members_count" /></td>
     <td><code>integer</code></td>
-    <td>Number of billable users in the group.</td>
+    <td>Number of billable users in the group. Rate-limited for each user and top-level group. Each group in a query counts as one request. When the `enforce_billed_users_scan_rate_limits` feature flag is enabled, requests over the limit return `null` and an error. When the flag is disabled, requests are only logged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="contains_locked_projects" /></td>
@@ -409,6 +414,7 @@ SELECT
 id,
 name,
 full_name,
+achievements_path,
 actual_repository_size_limit,
 actual_size_limit,
 additional_purchased_storage_size,

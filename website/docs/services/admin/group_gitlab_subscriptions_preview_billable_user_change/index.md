@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_gitlab_subscriptions_preview_billable_user_change resource in the gitlab admin service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-role"><code>role</code></a>, <a href="#parameter-host"><code>host</code></a></td>
     <td><a href="#parameter-add_group_id"><code>add_group_id</code></a>, <a href="#parameter-member_role_id"><code>member_role_id</code></a></td>
-    <td>Preview Billable User Changes Generated from the GitLab GraphQL schema field Group.gitlabSubscriptionsPreviewBillableUserChange (PreviewBillableUserChange).</td>
+    <td>Preview Billable User Changes. Rate limited per user. Requests over the limit are only logged unless the `preview_billable_user_change_rate_limit` feature flag is enabled. Generated from the GitLab GraphQL schema field Group.gitlabSubscriptionsPreviewBillableUserChange (PreviewBillableUserChange).</td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Preview Billable User Changes Generated from the GitLab GraphQL schema field Group.gitlabSubscriptionsPreviewBillableUserChange (PreviewBillableUserChange).
+Preview Billable User Changes. Rate limited per user. Requests over the limit are only logged unless the `preview_billable_user_change_rate_limit` feature flag is enabled. Generated from the GitLab GraphQL schema field Group.gitlabSubscriptionsPreviewBillableUserChange (PreviewBillableUserChange).
 
 ```sql
 SELECT

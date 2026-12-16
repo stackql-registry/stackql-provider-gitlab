@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the board_list resource in the gitlab boards service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -64,7 +64,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="issues_count" /></td>
     <td><code>integer</code></td>
-    <td>Count of issues in the list.</td>
+    <td>Count of issues in the list, or `null` when the count exceeds the time limit.</td>
 </tr>
 <tr>
     <td><CopyableCode code="limit_metric" /></td>
@@ -104,7 +104,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="total_issue_weight" /></td>
     <td><code>string</code></td>
-    <td>Total weight of all issues in the list, encoded as a string.</td>
+    <td>Total weight of all issues in the list, encoded as a string, or `null` when the calculation exceeds the time limit.</td>
 </tr>
 </tbody>
 </table>

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_sentry_detailed_error resource in the gitlab projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -211,7 +211,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-host"><code>host</code></a></td>
     <td></td>
-    <td>Detailed version of a Sentry error on the project. Generated from the GitLab GraphQL schema field Project.sentryDetailedError (SentryDetailedError).</td>
+    <td>Detailed version of a Sentry error on the project. This field can only be resolved once per operation. Generated from the GitLab GraphQL schema field Project.sentryDetailedError (SentryDetailedError).</td>
 </tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Detailed version of a Sentry error on the project. Generated from the GitLab GraphQL schema field Project.sentryDetailedError (SentryDetailedError).
+Detailed version of a Sentry error on the project. This field can only be resolved once per operation. Generated from the GitLab GraphQL schema field Project.sentryDetailedError (SentryDetailedError).
 
 ```sql
 SELECT

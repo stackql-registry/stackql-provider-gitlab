@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the current_license resource in the gitlab metadata service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -60,6 +60,11 @@ GraphQL response envelope
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Name of the licensee.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="subscription_name" /></td>
+    <td><code>string</code></td>
+    <td>Name of the subscription in the Customers Portal.</td>
 </tr>
 <tr>
     <td><CopyableCode code="activated_at" /></td>
@@ -208,6 +213,7 @@ Fields related to the current license. Generated from the GitLab GraphQL schema 
 SELECT
 id,
 name,
+subscription_name,
 activated_at,
 billable_users_count,
 block_changes_at,

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_iteration_cadences resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -89,7 +89,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="start_date" /></td>
     <td><code>string</code></td>
-    <td>Timestamp of the automation start date.</td>
+    <td>Automation start date.</td>
 </tr>
 <tr>
     <td><CopyableCode code="title" /></td>

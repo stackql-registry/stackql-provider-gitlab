@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_merge_request resource in the gitlab merge_requests service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -204,7 +204,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="merge_after" /></td>
     <td><code>string</code></td>
-    <td>Date after which the merge request can be merged.</td>
+    <td>Date and time after which the merge request can be merged.</td>
 </tr>
 <tr>
     <td><CopyableCode code="merge_commit_sha" /></td>
@@ -245,6 +245,11 @@ GraphQL response envelope
     <td><CopyableCode code="prepared_at" /></td>
     <td><code>string</code></td>
     <td>Timestamp of when the merge request was prepared.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preparing" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates if the merge request diff is still being created.</td>
 </tr>
 <tr>
     <td><CopyableCode code="project" /></td>
@@ -315,11 +320,6 @@ GraphQL response envelope
     <td><CopyableCode code="target_branch" /></td>
     <td><code>string</code></td>
     <td>Target branch of the merge request.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="target_branch_exists" /></td>
-    <td><code>boolean</code></td>
-    <td>Indicates if the target branch of the merge request exists.</td>
 </tr>
 <tr>
     <td><CopyableCode code="target_branch_path" /></td>
@@ -485,6 +485,7 @@ mergeable,
 merged_at,
 milestone,
 prepared_at,
+preparing,
 project,
 rebase_commit_sha,
 reference,
@@ -499,7 +500,6 @@ squash_read_only,
 state,
 supports_lock_on_merge,
 target_branch,
-target_branch_exists,
 target_branch_path,
 time_estimate,
 title,

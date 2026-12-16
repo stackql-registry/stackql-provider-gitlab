@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_pipelines resource in the gitlab ci service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -62,6 +62,11 @@ GraphQL response envelope
     <td>Name of the pipeline.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="commit_author_name" /></td>
+    <td><code>string</code></td>
+    <td>Name of the author of the pipeline's commit.</td>
+</tr>
+<tr>
     <td><CopyableCode code="active" /></td>
     <td><code>boolean</code></td>
     <td>Indicates if the pipeline is active.</td>
@@ -82,9 +87,19 @@ GraphQL response envelope
     <td>If the pipeline is a child or not.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="commit_author_gravatar" /></td>
+    <td><code>string</code></td>
+    <td>Gravatar URL of the author of the pipeline's commit.</td>
+</tr>
+<tr>
     <td><CopyableCode code="commit_path" /></td>
     <td><code>string</code></td>
     <td>Path to the commit that triggered the pipeline.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="commit_title" /></td>
+    <td><code>string</code></td>
+    <td>Title of the pipeline's commit.</td>
 </tr>
 <tr>
     <td><CopyableCode code="committed_at" /></td>
@@ -393,11 +408,14 @@ Pipelines of the project. Generated from the GitLab GraphQL schema field Project
 SELECT
 id,
 name,
+commit_author_name,
 active,
 before_sha,
 cancelable,
 child,
+commit_author_gravatar,
 commit_path,
+commit_title,
 committed_at,
 complete,
 compute_minutes,

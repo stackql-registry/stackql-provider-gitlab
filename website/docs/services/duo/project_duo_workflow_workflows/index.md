@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_duo_workflow_workflows resource in the gitlab duo service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -109,7 +109,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="environment" /></td>
     <td><code>string</code></td>
-    <td>Environment, like IDE or web. (CHAT_PARTIAL, CHAT, AMBIENT)</td>
+    <td>Environment, like IDE or web. (CHAT_PARTIAL, CHAT, AMBIENT, EXTERNAL)</td>
 </tr>
 <tr>
     <td><CopyableCode code="goal" /></td>
@@ -169,7 +169,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td>Status of the session. (CREATED, RUNNING, PAUSED, INPUT_REQUIRED, PLAN_APPROVAL_REQUIRED, TOOL_CALL_APPROVAL_REQUIRED, STOPPED, FAILED, FINISHED)</td>
+    <td>Status of the session. (CREATED, RUNNING, PAUSED, INPUT_REQUIRED, PLAN_APPROVAL_REQUIRED, TOOL_CALL_APPROVAL_REQUIRED, IDLE, STOPPED, FAILED, FINISHED)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status_group" /></td>
@@ -202,9 +202,14 @@ GraphQL response envelope
     <td>UserCore identity (id, username, name)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="web_path" /></td>
+    <td><code>string</code></td>
+    <td>Web path of the session.</td>
+</tr>
+<tr>
     <td><CopyableCode code="web_url" /></td>
     <td><code>string</code></td>
-    <td>URL of the object.</td>
+    <td>URL of the session.</td>
 </tr>
 <tr>
     <td><CopyableCode code="workflow_definition" /></td>
@@ -235,7 +240,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-environment"><code>environment</code></a>, <a href="#parameter-project_path"><code>project_path</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-status_group"><code>status_group</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-updated_after"><code>updated_after</code></a>, <a href="#parameter-workflow_id"><code>workflow_id</code></a></td>
+    <td><a href="#parameter-environment"><code>environment</code></a>, <a href="#parameter-merge_request_iid"><code>merge_request_iid</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-project_path"><code>project_path</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-status_group"><code>status_group</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-updated_after"><code>updated_after</code></a>, <a href="#parameter-work_item_iid"><code>work_item_iid</code></a>, <a href="#parameter-workflow_id"><code>workflow_id</code></a></td>
     <td>GitLab Duo Agent Platform flows for a project, for all users (remote flows only). Generated from the GitLab GraphQL schema field Project.duoWorkflowWorkflows (connection of DuoWorkflow nodes).</td>
 </tr>
 </tbody>
@@ -269,6 +274,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Environment, for example, IDE or web.</td>
 </tr>
+<tr id="parameter-merge_request_iid">
+    <td><CopyableCode code="merge_request_iid" /></td>
+    <td><code>string</code></td>
+    <td>IID of a merge request to filter flows by. Requires `projectId` or `projectPath` outside a project.</td>
+</tr>
+<tr id="parameter-project_id">
+    <td><CopyableCode code="project_id" /></td>
+    <td><code>string</code></td>
+    <td>Global ID of the project that contains the flows.</td>
+</tr>
 <tr id="parameter-project_path">
     <td><CopyableCode code="project_path" /></td>
     <td><code>string</code></td>
@@ -277,7 +292,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-search">
     <td><CopyableCode code="search" /></td>
     <td><code>string</code></td>
-    <td>Flow title or goal to search for.</td>
+    <td>Flow title or goal to search for. Words shorter than 3 characters are ignored and at most 10 words are matched. If every word is shorter than 3 characters, the whole term must match the title or goal exactly. Searches also only match sessions created in the last 30 days, unless the search is only session IDs.</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
@@ -298,6 +313,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="updated_after" /></td>
     <td><code>string</code></td>
     <td>Filters flows updated after a given date.</td>
+</tr>
+<tr id="parameter-work_item_iid">
+    <td><CopyableCode code="work_item_iid" /></td>
+    <td><code>string</code></td>
+    <td>IID of a work item to filter flows by. Requires `projectId` or `projectPath` outside a project.</td>
 </tr>
 <tr id="parameter-workflow_id">
     <td><CopyableCode code="workflow_id" /></td>
@@ -351,18 +371,22 @@ title,
 tool_call_approvals,
 updated_at,
 user,
+web_path,
 web_url,
 workflow_definition
 FROM gitlab.duo.project_duo_workflow_workflows
 WHERE full_path = '{{ full_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
 AND environment = '{{ environment }}'
+AND merge_request_iid = '{{ merge_request_iid }}'
+AND project_id = '{{ project_id }}'
 AND project_path = '{{ project_path }}'
 AND search = '{{ search }}'
 AND sort = '{{ sort }}'
 AND status_group = '{{ status_group }}'
 AND type = '{{ type }}'
 AND updated_after = '{{ updated_after }}'
+AND work_item_iid = '{{ work_item_iid }}'
 AND workflow_id = '{{ workflow_id }}'
 ;
 ```
