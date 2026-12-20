@@ -98,7 +98,8 @@ check('DESCRIBE projects: no *Html rendered duplicates', ![...cols].some((c) => 
 r = await runSql('DESCRIBE EXTENDED gitlab.merge_requests.project_merge_requests');
 const mrCols = new Map(r.rows.map((x) => [x.name, x]));
 check('DESCRIBE EXTENDED merge requests: > 60 columns with types and descriptions', mrCols.size > 60 && mrCols.get('created_at')?.type === 'string' && (mrCols.get('title')?.description || '').length > 0, `got ${mrCols.size}`);
-check('DESCRIBE merge requests: enum column state is a string, boolean columns typed boolean', mrCols.get('state')?.type === 'string' && mrCols.get('draft')?.type === 'boolean', JSON.stringify([mrCols.get('state'), mrCols.get('draft')]).slice(0, 200));
+// stackql v1 reports boolean columns as `bool`
+check('DESCRIBE merge requests: enum column state is a string, boolean columns typed bool', mrCols.get('state')?.type === 'string' && mrCols.get('draft')?.type === 'bool', JSON.stringify([mrCols.get('state'), mrCols.get('draft')]).slice(0, 200));
 
 r = await runSql('DESCRIBE gitlab.users.current_user');
 check('DESCRIBE current_user (singular get) projects columns', r.rows.length > 20 && r.rows.some((x) => x.name === 'username'), r.stderr || `got ${r.rows.length}`);

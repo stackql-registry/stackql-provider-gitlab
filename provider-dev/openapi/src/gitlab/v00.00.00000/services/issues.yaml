@@ -33,7 +33,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the group, for example gitlab-org
           schema:
@@ -731,7 +731,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:
@@ -981,7 +981,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:
@@ -1449,7 +1449,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:
@@ -1503,7 +1503,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:

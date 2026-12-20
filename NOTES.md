@@ -59,7 +59,7 @@ Terraform parity: the Terraform `gitlab` provider reads `GITLAB_TOKEN` (adopted)
 
 Group-scoped lists of Project or Group nodes (`group_projects`, `group_descendant_groups`, `group_shared_groups`) take `full_path` as the scope parameter while their rows carry a `full_path` column with a different value. Asserted in the integration suite (`group_projects returns the 2 project rows (scope param does not post-filter the column)`): the engine consumes the WHERE predicate as the request parameter and does not re-apply it as a row filter, so the rows come back. The uniform `full_path` parameter name therefore stands for all scoped resources.
 
-stackql v1.x (omnisdk engine, verified 2026-12-16 on v1.2.1028) changes this: the predicate is also applied to the rows, so `group_projects WHERE full_path = '<group>'` returns no rows (each project's `full_path` is `<group>/<project>`). omnisdk states the precedence on purpose (`pkg/omnisdk/omnisdk.go`, `withParams`: "A provider column of the same name always wins"). The integration check is unchanged and fails; the provider-side remedy would be a breaking rename of the scope parameter on the affected methods, which needs a decision. 21 methods take a `full_path` parameter and return a `full_path` column; in 18 of them the parameter names the scope (parent group or project) and the column names the row (`group_projects`, `group_descendant_groups`, `group_shared_groups`, `group_shared_projects`, `project_group`, `project_namespace`, `project_root_group`, `project_forked_from`, `project_fork_targets`, `group_parent`, `group_root_namespace`, `project_default_merge_request_target` and the six security policy project lookups). `group`, `namespace` and `project` are unaffected: there both values are the same path. See item 12.
+stackql v1.x (omnisdk engine): an input declared `in: query` is applied to the request and again to the rows when the response has a column of the same name, so `group_projects WHERE full_path = '<group>'` returned no rows (each project's `full_path` is `<group>/<project>`). An input declared `in: path`, `in: header` or in the body is applied to the request only (`scopeInput` in omnisdk). The generator therefore declares the scope parameter `in: path`: it has no `{...}` placeholder in the path, the GraphQL template still receives it, and the SQL surface is unchanged. This affects the 21 methods that take `full_path` and return a `full_path` column; in 18 of them the parameter names the scope and the column names the row. The other arguments stay `in: query`.
 
 ## 6. Snake_case columns
 
@@ -126,18 +126,20 @@ Accepted with `make refresh-schema`, `make inventory` and `make generate-accept`
 - Columns of existing methods: 60 methods changed. They gained 99 columns from new scalar fields such as `MergeRequest.preparing` and `CiJob.jobDescription`. `relative_position` left the four issue methods (`Issue.relativePosition` was removed upstream). `target_branch_exists` left the four merge request methods (budget trim, see Complexity below). `size` on the two pages deployment methods is now a string (`PagesDeployment.size` Int -> BigInt).
 - Complexity (anonymous gate, limit 200): `group_merge_requests.list` and `project_merge_requests.list` scored 202 (190 before), over the anonymous limit. Re-measured with `make measure-costs TYPE=MergeRequest SCOPE=project FIELD=mergeRequests`: every existing field cost is unchanged, and the two new fields cost `preparing` 2 and `timeToMerge` 10. `make trim-budget TYPE=MergeRequest SCORE=202` then excluded `timeToMerge` (10) and `targetBranchExists` (4), giving a projection of 188. The live re-score is 188 for both lists. Final state: 256 queries measured within the limit and `snippets.list` passed by node type after a GitLab request timeout (as in CI). All 15 new queries score 99 or less. Highest: `group_projects.list` 194 (190 before, from new Project columns; within the limit, over the 190 budget), then `merge_requests` lists 188. gitlab.com now rate-limits anonymous GraphQL per IP (`ratelimit-name: unauthenticated_graphql_traffic_per_ip`, 240 requests per hour observed), so a full anonymous run (257 queries plus retries) does not fit in one window. The first run stopped at 231 queries with `429` and `Retry-After: 2754`, and the rest were scored after the reset. CI runs the gate with `GITLAB_TOKEN`.
 
-Engine: CI installs stackql v1.2.1028, whose execution engine is omnisdk instead of any-sdk. Measured with the mock suites:
+Engine: CI installs the latest stackql release, whose execution engine is omnisdk instead of any-sdk. Measured with the mock suites; the last column is a build of stackql main at 796cd6f (omnisdk v0.1.16-beta20) plus stackql PR #1005, with the provider changes below:
 
-| Suite | Before (pinned 2026-07-11 schema) | After |
-| --- | --- | --- |
-| offline | 18/20 | 18/20 |
-| integration | 4/26 | 6/26 |
-| meta routes | pass (244 resources) | pass (257 resources) |
+| Suite | Before (pinned 2026-07-11 schema), v1.2.1028 | Refreshed schema, v1.2.1028 | Current, stackql main 2026-12-20 |
+| --- | --- | --- | --- |
+| offline | 18/20 | 18/20 | 20/20 |
+| integration | 4/26 | 6/26 | 26/26 |
+| meta routes | pass (244 resources) | pass (257 resources) | pass (257 resources) |
 
 - The integration baseline was 4/26 because GraphQL reads went to gitlab.com instead of the mock (item 4). Fixed in the generator: `x-stackQL-graphQL.url` is now `https://{host}/api/graphql`, and the integration runner rewrites every `url: https://{host` (it rewrote only the first, the server url).
-- 19 integration failures: query templates fail when an optional argument is not supplied (`graphql query template: ... map has no entry for key "<arg>"`; omnisdk renders the template with `missingkey=error` and leaves unsupplied optional parameters out of the template data). 122 of the 257 methods have optional arguments. With a probe-only `(index . "<arg>")` rewrite of the conditions the suite passes 25/26. Reported as an engine regression; the tests and the template idiom are unchanged.
-- 1 integration failure: the scope parameter / column overlap (item 5). Unsure; unchanged.
-- Offline, `DESCRIBE EXTENDED` descriptions are empty for every column (engine regression, the same in other providers); and boolean columns are reported as `bool` rather than `boolean` (only `boolean` is renamed; `integer`, `number`, `string` keep the OpenAPI names). The second is probably a deliberate vocabulary change in the stackql host but could not be confirmed from source; both tests unchanged.
+- Query templates failed when an optional argument was not supplied (`map has no entry for key "<arg>"`), which broke 122 of the 257 methods on v1.2.1028. Fixed in omnisdk (#79); the template idiom is unchanged.
+- The scope parameter and column overlap (item 5) is handled in the generator with `in: path`.
+- `DESCRIBE EXTENDED` returned empty descriptions on v1.2.1028 (stackql #993). Fixed in stackql PR #1005, open on 2026-12-20.
+- Boolean columns are reported as `bool`. The stackql host maps the name on purpose (`reportedType`), so the offline check expects `bool`.
+- CI needs a stackql release after v1.2.1028 that includes PR #1005.
 - `@stackql/provider-utils` 0.7.12 -> 0.8.0: the generated docs carry a per-page front-matter `description`.
 
 ## Pending

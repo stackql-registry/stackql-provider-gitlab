@@ -291,9 +291,13 @@ function buildMethod(row) {
 
   const parameters = [];
   if (wrapper) {
+    // Request scope, not a filter on the rows. stackql v1 (omnisdk) checks an
+    // `in: query` predicate again on the returned rows when the response has a
+    // column of the same name, so full_path = '<group>' dropped every project
+    // (full_path '<group>/<project>'). Path inputs are exempt from that check.
     parameters.push({
       name: wrapper.param,
-      in: 'query',
+      in: 'path',
       required: true,
       description: wrapper.description,
       schema: { type: 'string' },
