@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_pages_deployments resource in the gitlab projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -103,7 +103,7 @@ GraphQL response envelope
 </tr>
 <tr>
     <td><CopyableCode code="size" /></td>
-    <td><code>integer</code></td>
+    <td><code>string</code></td>
     <td>Size of the storage used.</td>
 </tr>
 <tr>

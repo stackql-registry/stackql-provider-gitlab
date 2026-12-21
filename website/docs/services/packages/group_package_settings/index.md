@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_package_settings resource in the gitlab packages service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -59,7 +59,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="generic_duplicate_exception_regex" /></td>
     <td><code>string</code></td>
-    <td>When generic_duplicates_allowed is false, you can publish duplicate packages with names that match this regex. Otherwise, this setting has no effect.</td>
+    <td>When generic_duplicates_allowed is false, you can publish duplicate packages with names or versions that match this regex. When generic_duplicates_allowed is true, duplicate packages with names or versions that match this regex are rejected.</td>
 </tr>
 <tr>
     <td><CopyableCode code="generic_duplicates_allowed" /></td>
@@ -82,9 +82,14 @@ GraphQL response envelope
     <td>Indicates whether PyPI package forwarding is locked for all descendent namespaces.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lock_rubygems_package_requests_forwarding" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether RubyGems package forwarding is locked for all descendent namespaces.</td>
+</tr>
+<tr>
     <td><CopyableCode code="maven_duplicate_exception_regex" /></td>
     <td><code>string</code></td>
-    <td>When maven_duplicates_allowed is false, you can publish duplicate packages with names that match this regex. Otherwise, this setting has no effect.</td>
+    <td>When maven_duplicates_allowed is false, you can publish duplicate packages with names or versions that match this regex. When maven_duplicates_allowed is true, duplicate packages with names or versions that match this regex are rejected.</td>
 </tr>
 <tr>
     <td><CopyableCode code="maven_duplicates_allowed" /></td>
@@ -114,7 +119,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="nuget_duplicate_exception_regex" /></td>
     <td><code>string</code></td>
-    <td>When nuget_duplicates_allowed is false, you can publish duplicate packages with names that match this regex. Otherwise, this setting has no effect. </td>
+    <td>When nuget_duplicates_allowed is false, you can publish duplicate packages with names or versions that match this regex. When nuget_duplicates_allowed is true, duplicate packages with names or versions that match this regex are rejected.</td>
 </tr>
 <tr>
     <td><CopyableCode code="nuget_duplicates_allowed" /></td>
@@ -137,9 +142,29 @@ GraphQL response envelope
     <td>Indicates whether PyPI package forwarding settings are locked by a parent namespace.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="rubygems_duplicate_exception_regex" /></td>
+    <td><code>string</code></td>
+    <td>When rubygems_duplicates_allowed is false, you can publish duplicate packages with names or versions that match this regex. When rubygems_duplicates_allowed is true, duplicate packages with names or versions that match this regex are rejected.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="rubygems_duplicates_allowed" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether duplicate RubyGems packages are allowed for the namespace.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="rubygems_package_requests_forwarding" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether RubyGems package forwarding is allowed for the namespace.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="rubygems_package_requests_forwarding_locked" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates whether RubyGems package forwarding settings are locked by a parent namespace.</td>
+</tr>
+<tr>
     <td><CopyableCode code="terraform_module_duplicate_exception_regex" /></td>
     <td><code>string</code></td>
-    <td>When terraform_module_duplicates_allowed is false, you can publish duplicate packages with names that match this regex. Otherwise, this setting has no effect.</td>
+    <td>When terraform_module_duplicates_allowed is false, you can publish duplicate packages with names that match this regex. When terraform_module_duplicates_allowed is true, duplicate packages with names that match this regex are rejected.</td>
 </tr>
 <tr>
     <td><CopyableCode code="terraform_module_duplicates_allowed" /></td>
@@ -222,6 +247,7 @@ generic_duplicates_allowed,
 lock_maven_package_requests_forwarding,
 lock_npm_package_requests_forwarding,
 lock_pypi_package_requests_forwarding,
+lock_rubygems_package_requests_forwarding,
 maven_duplicate_exception_regex,
 maven_duplicates_allowed,
 maven_package_requests_forwarding,
@@ -233,6 +259,10 @@ nuget_duplicates_allowed,
 nuget_symbol_server_enabled,
 pypi_package_requests_forwarding,
 pypi_package_requests_forwarding_locked,
+rubygems_duplicate_exception_regex,
+rubygems_duplicates_allowed,
+rubygems_package_requests_forwarding,
+rubygems_package_requests_forwarding_locked,
 terraform_module_duplicate_exception_regex,
 terraform_module_duplicates_allowed
 FROM gitlab.packages.group_package_settings

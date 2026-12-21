@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the project_container_protection_repository_rules resource in the gitlab packages service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -64,7 +64,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="repository_path_pattern" /></td>
     <td><code>string</code></td>
-    <td>Container repository path pattern protected by the protection rule. Must start with the project’s full path. For example: `my-project/*-prod-*`. Wildcard character `*` is allowed anywhere after the project’s full path.</td>
+    <td>Container repository path pattern protected by the protection rule. Must start with the project's full path. For example: `my-project/*-prod-*`. Wildcard character `*` is allowed anywhere after the project's full path.</td>
 </tr>
 </tbody>
 </table>

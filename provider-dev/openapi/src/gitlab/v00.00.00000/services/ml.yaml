@@ -21,7 +21,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#querymlexperiment
       x-stackQL-graphQL:
         id: gitlab.ml.ml_experiment.get
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.*
@@ -81,7 +81,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#projectmlexperiments
       x-stackQL-graphQL:
         id: gitlab.ml.project_ml_experiments.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.project.mlExperiments.nodes[*]
@@ -93,7 +93,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_dependencies resource in the gitlab security service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -100,7 +100,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-sort"><code>sort</code></a></td>
+    <td><a href="#parameter-malware"><code>malware</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
     <td>Software dependencies used by projects under this group. Generated from the GitLab GraphQL schema field Group.dependencies (connection of Dependency nodes).</td>
 </tr>
 </tbody>
@@ -128,6 +128,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="host" /></td>
     <td><code>string</code></td>
     <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
+</tr>
+<tr id="parameter-malware">
+    <td><CopyableCode code="malware" /></td>
+    <td><code>boolean</code></td>
+    <td>Filter dependencies by malware status. Cannot be combined with `trackedRefsScope: ALL_REFS` or with `trackedRefIds` referring to a non-default-branch ref.</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
@@ -159,6 +164,7 @@ vulnerability_count
 FROM gitlab.security.group_dependencies
 WHERE full_path = '{{ full_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
+AND malware = '{{ malware }}'
 AND sort = '{{ sort }}'
 ;
 ```

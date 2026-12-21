@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage gitlab security resources using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ security service documentation.
 
 :::info[Service Summary]
 
-total resources: __42__  
+total resources: __44__  
 
 :::
 
@@ -30,6 +30,7 @@ total resources: __42__
 <a href="/services/security/group_compliance_frameworks/">group_compliance_frameworks</a><br />
 <a href="/services/security/group_dependencies/">group_dependencies</a><br />
 <a href="/services/security/group_project_compliance_standards_adherence/">group_project_compliance_standards_adherence</a><br />
+<a href="/services/security/group_project_compliance_violations/">group_project_compliance_violations</a><br />
 <a href="/services/security/group_scan_execution_policies/">group_scan_execution_policies</a><br />
 <a href="/services/security/group_security_policy_project/">group_security_policy_project</a><br />
 <a href="/services/security/group_security_policy_project_suggestions/">group_security_policy_project_suggestions</a><br />
@@ -65,6 +66,7 @@ total resources: __42__
 <a href="/services/security/project_vulnerability_scanners/">project_vulnerability_scanners</a><br />
 <a href="/services/security/project_vulnerability_severities_count/">project_vulnerability_severities_count</a><br />
 <a href="/services/security/project_vulnerability_statistic/">project_vulnerability_statistic</a><br />
+<a href="/services/security/project_vulnerability_workflow_execution/">project_vulnerability_workflow_execution</a><br />
 <a href="/services/security/security_configuration/">security_configuration</a><br />
 <a href="/services/security/vulnerabilities/">vulnerabilities</a><br />
 <a href="/services/security/vulnerabilities_count_by_day/">vulnerabilities_count_by_day</a><br />

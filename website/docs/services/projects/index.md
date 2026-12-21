@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage gitlab projects resources using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ projects service documentation.
 
 :::info[Service Summary]
 
-total resources: __58__  
+total resources: __63__  
 
 :::
 
@@ -53,12 +53,12 @@ total resources: __58__
 <a href="/services/projects/project_incident_management_timeline_events/">project_incident_management_timeline_events</a><br />
 <a href="/services/projects/project_iteration_cadences/">project_iteration_cadences</a><br />
 <a href="/services/projects/project_iterations/">project_iterations</a><br />
-<a href="/services/projects/project_jira_imports/">project_jira_imports</a>
-</div>
-<div class="providerDocColumn">
+<a href="/services/projects/project_jira_imports/">project_jira_imports</a><br />
 <a href="/services/projects/project_label/">project_label</a><br />
 <a href="/services/projects/project_labels/">project_labels</a><br />
-<a href="/services/projects/project_max_access_level/">project_max_access_level</a><br />
+<a href="/services/projects/project_max_access_level/">project_max_access_level</a>
+</div>
+<div class="providerDocColumn">
 <a href="/services/projects/project_milestones/">project_milestones</a><br />
 <a href="/services/projects/project_namespace/">project_namespace</a><br />
 <a href="/services/projects/project_nested_environments/">project_nested_environments</a><br />
@@ -75,6 +75,11 @@ total resources: __58__
 <a href="/services/projects/project_root_group/">project_root_group</a><br />
 <a href="/services/projects/project_saved_replies/">project_saved_replies</a><br />
 <a href="/services/projects/project_saved_reply/">project_saved_reply</a><br />
+<a href="/services/projects/project_secret/">project_secret</a><br />
+<a href="/services/projects/project_secrets/">project_secrets</a><br />
+<a href="/services/projects/project_secrets_manager/">project_secrets_manager</a><br />
+<a href="/services/projects/project_secrets_needing_rotation/">project_secrets_needing_rotation</a><br />
+<a href="/services/projects/project_secrets_permissions/">project_secrets_permissions</a><br />
 <a href="/services/projects/project_sentry_detailed_error/">project_sentry_detailed_error</a><br />
 <a href="/services/projects/project_sentry_errors/">project_sentry_errors</a><br />
 <a href="/services/projects/project_statistics/">project_statistics</a><br />

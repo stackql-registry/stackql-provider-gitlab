@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_security_policy_project_suggestions resource in the gitlab security service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -109,7 +109,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="ci_config_path_or_default" /></td>
     <td><code>string</code></td>
-    <td>Path of the CI configuration file.</td>
+    <td>Path of the CI configuration file. Returns an empty string if the user does not have permission to read the repository.</td>
 </tr>
 <tr>
     <td><CopyableCode code="container_registry_enabled" /></td>
@@ -210,6 +210,11 @@ GraphQL response envelope
     <td><CopyableCode code="merge_request_title_regex_description" /></td>
     <td><code>string</code></td>
     <td>Description of the regex used to validate the title of merge requests.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="merge_requests_default_target_self" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates if merge requests of a forked project target the fork itself by default instead of the upstream project.</td>
 </tr>
 <tr>
     <td><CopyableCode code="merge_requests_disable_committers_approval" /></td>
@@ -325,6 +330,11 @@ GraphQL response envelope
     <td><CopyableCode code="security_dashboard_path" /></td>
     <td><code>string</code></td>
     <td>Path to project's security dashboard.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="security_policy_pipeline_must_succeed" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates that all security policy pipelines must succeed before merge requests can be merged. Introduced in GitLab 18.11.</td>
 </tr>
 <tr>
     <td><CopyableCode code="service_desk_address" /></td>
@@ -513,6 +523,7 @@ lfs_enabled,
 merge_commit_template,
 merge_request_title_regex,
 merge_request_title_regex_description,
+merge_requests_default_target_self,
 merge_requests_disable_committers_approval,
 merge_requests_enabled,
 merge_requests_ff_only_enabled,
@@ -536,6 +547,7 @@ request_access_enabled,
 secret_push_protection_enabled,
 security_configuration_path,
 security_dashboard_path,
+security_policy_pipeline_must_succeed,
 service_desk_address,
 service_desk_enabled,
 shared_runners_enabled,

@@ -291,9 +291,13 @@ function buildMethod(row) {
 
   const parameters = [];
   if (wrapper) {
+    // Request scope, not a filter on the rows. stackql v1 (omnisdk) checks an
+    // `in: query` predicate again on the returned rows when the response has a
+    // column of the same name, so full_path = '<group>' dropped every project
+    // (full_path '<group>/<project>'). Path inputs are exempt from that check.
     parameters.push({
       name: wrapper.param,
-      in: 'query',
+      in: 'path',
       required: true,
       description: wrapper.description,
       schema: { type: 'string' },
@@ -378,7 +382,13 @@ function buildMethod(row) {
     },
     'x-stackQL-graphQL': {
       id,
-      url: `https://${DEFAULT_HOST}${GRAPHQL_PATH}`,
+      // The omnisdk engine (stackql v1.x) sends the request to this url when
+      // it is set, so it carries the same {host} variable as the server
+      // block: WHERE host and GITLAB_HOST must reach the wire. A literal
+      // gitlab.com here would pin every query to gitlab.com. The template
+      // also keeps the routing query string (?resource=&method=) off the
+      // wire. any-sdk ignored this field.
+      url: `https://{host}${GRAPHQL_PATH}`,
       httpVerb: 'POST',
       responseSelection: { jsonPath: responseSelectionJsonPath },
       cursor,

@@ -17,7 +17,7 @@
   ],
   "nodeTypeFieldExclusions": {
     "MergeRequest": {
-      "evidence": "measured 245 against budget 190 on 2026-09-25 via measure_field_costs.mjs (project.mergeRequests); highest-cost unprotected fields excluded until the projected score (187) fits",
+      "evidence": "measured 202 against budget 190 on 2026-12-16 via measure_field_costs.mjs (project.mergeRequests); highest-cost unprotected fields excluded until the projected score (188) fits",
       "fields": [
         "availableAutoMergeStrategies",
         "defaultMergeCommitMessage",
@@ -31,7 +31,9 @@
         "shouldBeRebased",
         "sourceBranchExists",
         "sourceBranchProtected",
-        "subscribed"
+        "subscribed",
+        "targetBranchExists",
+        "timeToMerge"
       ],
       "costs": {
         "availableAutoMergeStrategies": 4,
@@ -46,7 +48,9 @@
         "shouldBeRebased": 4,
         "sourceBranchExists": 4,
         "sourceBranchProtected": 4,
-        "subscribed": 10
+        "subscribed": 10,
+        "targetBranchExists": 4,
+        "timeToMerge": 10
       }
     }
   },

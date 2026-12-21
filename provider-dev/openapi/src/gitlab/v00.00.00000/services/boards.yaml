@@ -21,7 +21,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#queryboardlist
       x-stackQL-graphQL:
         id: gitlab.boards.board_list.get
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.*
@@ -58,7 +58,7 @@ paths:
                             description: ID (global ID) of the list.
                           issues_count:
                             type: integer
-                            description: Count of issues in the list.
+                            description: Count of issues in the list, or `null` when the count exceeds the time limit.
                           limit_metric:
                             type: string
                             enum:
@@ -83,7 +83,7 @@ paths:
                             description: Title of the list.
                           total_issue_weight:
                             type: string
-                            description: Total weight of all issues in the list, encoded as a string.
+                            description: Total weight of all issues in the list, encoded as a string, or `null` when the calculation exceeds the time limit.
                           milestone:
                             type: object
                             description: Milestone identity (id, title)
@@ -102,7 +102,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#queryepicboardlist
       x-stackQL-graphQL:
         id: gitlab.boards.epic_board_list.get
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.*
@@ -156,7 +156,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#groupboard
       x-stackQL-graphQL:
         id: gitlab.boards.group_board.get
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.group.*
@@ -166,7 +166,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the group, for example gitlab-org
           schema:
@@ -239,7 +239,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#groupboards
       x-stackQL-graphQL:
         id: gitlab.boards.group_boards.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.group.boards.nodes[*]
@@ -251,7 +251,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the group, for example gitlab-org
           schema:
@@ -336,7 +336,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#grouprecentissueboards
       x-stackQL-graphQL:
         id: gitlab.boards.group_recent_issue_boards.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.group.recentIssueBoards.nodes[*]
@@ -348,7 +348,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the group, for example gitlab-org
           schema:
@@ -427,7 +427,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#projectboard
       x-stackQL-graphQL:
         id: gitlab.boards.project_board.get
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.project.*
@@ -437,7 +437,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:
@@ -510,7 +510,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#projectboards
       x-stackQL-graphQL:
         id: gitlab.boards.project_boards.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.project.boards.nodes[*]
@@ -522,7 +522,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:
@@ -607,7 +607,7 @@ paths:
         url: https://docs.gitlab.com/api/graphql/reference/#projectrecentissueboards
       x-stackQL-graphQL:
         id: gitlab.boards.project_recent_issue_boards.list
-        url: https://gitlab.com/api/graphql
+        url: https://{host}/api/graphql
         httpVerb: POST
         responseSelection:
           jsonPath: $.data.project.recentIssueBoards.nodes[*]
@@ -619,7 +619,7 @@ paths:
       x-stackql-protocol: graphql
       parameters:
         - name: full_path
-          in: query
+          in: path
           required: true
           description: Full path of the project, for example gitlab-org/gitlab
           schema:

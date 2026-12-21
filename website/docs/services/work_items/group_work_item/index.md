@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_work_item resource in the gitlab work_items service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -62,6 +62,21 @@ GraphQL response envelope
     <td>Name or title of the object.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="moved_to_id" /></td>
+    <td><code>string</code></td>
+    <td>ID of the work item that the work item was moved to. Null if the work item was not moved, or the current user cannot read the work item it was moved to.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="blocked_by_count" /></td>
+    <td><code>integer</code></td>
+    <td>Count of items blocking the work item.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="blocking_count" /></td>
+    <td><code>integer</code></td>
+    <td>Count of items the work item is blocking.</td>
+</tr>
+<tr>
     <td><CopyableCode code="closed_at" /></td>
     <td><code>string</code></td>
     <td>Timestamp of when the work item was closed.</td>
@@ -109,7 +124,7 @@ GraphQL response envelope
 <tr>
     <td><CopyableCode code="lock_version" /></td>
     <td><code>integer</code></td>
-    <td>Lock version of the work item. Incremented each time the work item is updated.</td>
+    <td>Version of the title and description of the work item, incremented when either changes. Pass it as `lockVersion` when updating the work item to detect concurrent edits.</td>
 </tr>
 <tr>
     <td><CopyableCode code="moved_to_work_item_url" /></td>
@@ -233,6 +248,9 @@ Find a work item by IID directly associated with the group. Generated from the G
 SELECT
 id,
 name,
+moved_to_id,
+blocked_by_count,
+blocking_count,
 closed_at,
 confidential,
 create_note_email,

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the geo_node resource in the gitlab admin service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -60,6 +60,16 @@ GraphQL response envelope
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>Unique identifier for the Geo node.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="checksum_mismatch_report_threshold" /></td>
+    <td><code>integer</code></td>
+    <td>Number of consecutive checksum mismatches on a secondary before it reports the resource to the primary for self-heal re-verification.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="checksum_mismatch_self_heal_cooldown_minutes" /></td>
+    <td><code>integer</code></td>
+    <td>Minimum time (in minutes) between self-heal re-verification triggers for the same resource on the primary.</td>
 </tr>
 <tr>
     <td><CopyableCode code="container_repositories_max_capacity" /></td>
@@ -193,6 +203,8 @@ Find a Geo node. Generated from the GitLab GraphQL schema field Query.geoNode (G
 SELECT
 id,
 name,
+checksum_mismatch_report_threshold,
+checksum_mismatch_self_heal_cooldown_minutes,
 container_repositories_max_capacity,
 enabled,
 files_max_capacity,

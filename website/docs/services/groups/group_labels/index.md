@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage gitlab resources using SQL
+description: "Query, deploy and manage the group_labels resource in the gitlab groups service using SQL"
 custom_edit_url: null
 image: /img/stackql-gitlab-provider-featured-image.png
 ---
@@ -120,7 +120,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-full_path"><code>full_path</code></a>, <a href="#parameter-host"><code>host</code></a></td>
-    <td><a href="#parameter-archived"><code>archived</code></a>, <a href="#parameter-include_ancestor_groups"><code>include_ancestor_groups</code></a>, <a href="#parameter-include_descendant_groups"><code>include_descendant_groups</code></a>, <a href="#parameter-only_group_labels"><code>only_group_labels</code></a>, <a href="#parameter-search_term"><code>search_term</code></a>, <a href="#parameter-title"><code>title</code></a></td>
+    <td><a href="#parameter-archived"><code>archived</code></a>, <a href="#parameter-fuzzy_search"><code>fuzzy_search</code></a>, <a href="#parameter-include_ancestor_groups"><code>include_ancestor_groups</code></a>, <a href="#parameter-include_descendant_groups"><code>include_descendant_groups</code></a>, <a href="#parameter-only_group_labels"><code>only_group_labels</code></a>, <a href="#parameter-search_term"><code>search_term</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td>Labels available on this group. Generated from the GitLab GraphQL schema field Group.labels (connection of Label nodes).</td>
 </tr>
 </tbody>
@@ -154,6 +154,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td>Filters archived labels. Defaults to false.</td>
 </tr>
+<tr id="parameter-fuzzy_search">
+    <td><CopyableCode code="fuzzy_search" /></td>
+    <td><code>boolean</code></td>
+    <td>Match `searchTerm` fuzzily: labels match when they contain the searched characters in order, but not necessarily contiguously (for example, `bugu` matches `bug::ux`). Ignored if using `title`, or if the `fuzzy_label_search` feature flag is disabled.</td>
+</tr>
 <tr id="parameter-include_ancestor_groups">
     <td><CopyableCode code="include_ancestor_groups" /></td>
     <td><code>boolean</code></td>
@@ -172,7 +177,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-search_term">
     <td><CopyableCode code="search_term" /></td>
     <td><code>string</code></td>
-    <td>Search term to find labels with.</td>
+    <td>Search term to find labels with. Returns labels with an exact, case-insensitive title match first.</td>
 </tr>
 <tr id="parameter-title">
     <td><CopyableCode code="title" /></td>
@@ -209,6 +214,7 @@ FROM gitlab.groups.group_labels
 WHERE full_path = '{{ full_path }}' -- required
 AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
 AND archived = '{{ archived }}'
+AND fuzzy_search = '{{ fuzzy_search }}'
 AND include_ancestor_groups = '{{ include_ancestor_groups }}'
 AND include_descendant_groups = '{{ include_descendant_groups }}'
 AND only_group_labels = '{{ only_group_labels }}'
