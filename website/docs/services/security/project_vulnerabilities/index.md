@@ -257,7 +257,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-host">
     <td><CopyableCode code="host" /></td>
     <td><code>string</code></td>
-    <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
+    <td>GitLab host, with an optional port (default gitlab.com). Resolved from the GITLAB_HOST environment variable when it is set (x-stackQL-envVar), otherwise gitlab.com (the x-stackQL-envVarSelector default); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve. (default: gitlab.com, x-stackQL-envVar: GITLAB_HOST)</td>
 </tr>
 <tr id="parameter-has_ai_resolution">
     <td><CopyableCode code="has_ai_resolution" /></td>
@@ -349,7 +349,7 @@ vulnerability_path,
 web_url
 FROM gitlab.security.project_vulnerabilities
 WHERE full_path = '{{ full_path }}' -- required
-AND host = '{{ host }}' -- required (defaults to gitlab.com; or set GITLAB_HOST)
+AND host = '{{ host }}' -- optional (defaults to gitlab.com; or set GITLAB_HOST)
 AND has_ai_resolution = '{{ has_ai_resolution }}'
 AND has_issues = '{{ has_issues }}'
 AND has_merge_request = '{{ has_merge_request }}'

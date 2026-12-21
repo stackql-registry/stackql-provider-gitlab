@@ -442,10 +442,20 @@ function serversBlock() {
       // regex before variable substitution, so wire URLs are unaffected.
       url: 'https://{host:[^/]+}',
       variables: {
+        // stackql applies no OpenAPI default to a variable that declares an
+        // environment source: with only x-stackQL-envVar, an unset GITLAB_HOST
+        // fails every query ("requires an input or its declared environment
+        // configuration"). The selector's default key is the declared
+        // fallback, so the precedence is WHERE host, then GITLAB_HOST, then
+        // gitlab.com. The OpenAPI default below is documentation only.
         host: {
           default: DEFAULT_HOST,
-          description: `GitLab host, with an optional port (default gitlab.com). Resolved from the ${HOST_ENV_VAR} environment variable when it is set (x-stackQL-envVar); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve.`,
+          description: `GitLab host, with an optional port (default gitlab.com). Resolved from the ${HOST_ENV_VAR} environment variable when it is set (x-stackQL-envVar), otherwise gitlab.com (the x-stackQL-envVarSelector default); a WHERE host value always takes precedence. Self-managed instances: the provider is generated from the gitlab.com schema, so older instances may reject fields they do not serve.`,
           'x-stackQL-envVar': HOST_ENV_VAR,
+          'x-stackQL-envVarSelector': {
+            default: DEFAULT_HOST,
+            values: { [DEFAULT_HOST]: DEFAULT_HOST },
+          },
         },
       },
     },

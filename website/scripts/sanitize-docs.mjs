@@ -40,23 +40,33 @@ let readOnlyReworded = 0;
 // gitlab-specific passes
 //
 // 1. host is an OpenAPI server variable resolved from GITLAB_HOST
-//    (x-stackQL-envVar) with a default of gitlab.com. docgen merges server
-//    variables into every method's required parameters and example WHERE
-//    clauses, which is right only when GITLAB_HOST is unset AND the default
-//    is not wanted, so every example `host = '{{ host }}' -- required` is
-//    annotated "(defaults to gitlab.com; or set GITLAB_HOST)".
+//    (x-stackQL-envVar), falling back to gitlab.com (the
+//    x-stackQL-envVarSelector default). docgen merges server variables into
+//    every method's required parameters and example WHERE clauses, but the
+//    engine never requires host, so every example
+//    `host = '{{ host }}' -- required` is rewritten to
+//    "-- optional (defaults to gitlab.com; or set GITLAB_HOST)".
+//    docgen also prints the server variable's extensions in the parameter
+//    table; the x-stackQL-envVarSelector that carries the gitlab.com
+//    fallback is dropped from that text (the description already says it).
 // 2. The provider is read-only: docgen's resource boilerplate "Creates,
 //    updates, deletes, gets or lists" is reworded to "Gets or lists".
 // ---------------------------------------------------------------------------
-const HOST_REQUIRED_SQL = /(\bhost\s*=\s*'\{\{ host \}\}'\s*--\s*required)(?!\s+\()/;
+const HOST_REQUIRED_SQL = /(\bhost\s*=\s*'\{\{ host \}\}'\s*--\s*)required(?:\s+\(defaults to gitlab\.com; or set GITLAB_HOST\))?/;
 const READ_ONLY_BOILERPLATE = /Creates, updates, deletes, gets or lists a /g;
+// one-entry selector JSON, raw or brace-escaped, up to the closing parenthesis
+const HOST_SELECTOR_TEXT = /, x-stackQL-envVarSelector: (?:\{|&#123;)[^)]*?(?:\}|&#125;)(?:\}|&#125;)(?=\))/;
 
 function gitlabPasses(lines) {
   let changed = false;
   for (let i = 0; i < lines.length; i++) {
+    if (HOST_SELECTOR_TEXT.test(lines[i])) {
+      lines[i] = lines[i].replace(HOST_SELECTOR_TEXT, '');
+      changed = true;
+    }
     const line = lines[i];
     if (HOST_REQUIRED_SQL.test(line)) {
-      lines[i] = line.replace(HOST_REQUIRED_SQL, "$1 (defaults to gitlab.com; or set GITLAB_HOST)");
+      lines[i] = line.replace(HOST_REQUIRED_SQL, '$1optional (defaults to gitlab.com; or set GITLAB_HOST)');
       changed = true; hostAnnotated++;
     } else if (READ_ONLY_BOILERPLATE.test(line)) {
       lines[i] = line.replace(READ_ONLY_BOILERPLATE, 'Gets or lists a ');
