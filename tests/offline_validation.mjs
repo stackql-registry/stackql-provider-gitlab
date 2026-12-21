@@ -81,10 +81,14 @@ for (const [svc, expected] of Object.entries(EXPECTED_RESOURCES)) {
 // every resource is SELECT-only, with exactly one method
 r = await runSql('SHOW EXTENDED METHODS IN gitlab.issues.project_issues');
 check('project_issues has exactly one method, list, mapped to SELECT', r.rows.length === 1 && r.rows[0].MethodName === 'list' && r.rows[0].SQLVerb === 'SELECT', JSON.stringify(r.rows).slice(0, 200));
-check('project_issues list requires full_path (+ host when GITLAB_HOST is unset)', /full_path/.test(r.rows[0]?.RequiredParams || ''), JSON.stringify(r.rows).slice(0, 200));
+check('project_issues list requires full_path', /full_path/.test(r.rows[0]?.RequiredParams || ''), JSON.stringify(r.rows).slice(0, 200));
 
+// stackql applies no OpenAPI default to an env-bound server variable; the
+// x-stackQL-envVarSelector default (gitlab.com) is what lets queries run with
+// GITLAB_HOST unset. The engine reports host as required exactly when that
+// fallback is missing, which is when every live query fails.
 r = await runSql('SHOW METHODS IN gitlab.users.user', { GITLAB_HOST: undefined });
-check('user get: host is reported required when GITLAB_HOST is unset (default gitlab.com still applies at query time)', r.rows.length === 1 && r.rows[0].RequiredParams === 'host', JSON.stringify(r.rows).slice(0, 200));
+check('user get: host is not required when GITLAB_HOST is unset (selector default gitlab.com)', r.rows.length === 1 && !/host/.test(r.rows[0].RequiredParams || ''), JSON.stringify(r.rows).slice(0, 200));
 r = await runSql('SHOW METHODS IN gitlab.users.user', { GITLAB_HOST: 'gitlab.example.com' });
 check('user get: host is not required when GITLAB_HOST is set (x-stackQL-envVar)', r.rows.length === 1 && !/host/.test(r.rows[0].RequiredParams || ''), JSON.stringify(r.rows).slice(0, 200));
 

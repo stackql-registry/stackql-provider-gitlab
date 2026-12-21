@@ -60,10 +60,11 @@ const registry = JSON.stringify({
   verifyConfig: { nopVerify: true },
 });
 
-function runSql(sql) {
+function runSql(sql, extraEnv = {}) {
   return new Promise((resolve) => {
     const env = { ...process.env, GITLAB_TOKEN: 'mock-token' };
-    delete env.GITLAB_HOST; // the host is supplied per query below
+    delete env.GITLAB_HOST; // the host is supplied per query below (or via extraEnv)
+    Object.assign(env, extraEnv);
     const child = spawn(stackqlBin, [`--registry=${registry}`, 'exec', sql, '--output', 'json'], { cwd: repoRoot, env });
     let stdout = '', stderr = '';
     child.stdout.on('data', (d) => { stdout += d; });
@@ -152,6 +153,11 @@ try {
   r = await runSql(`SELECT id, username, name, active, json_extract(namespace, '$.full_path') AS ns FROM gitlab.users.current_user WHERE ${hostWhere}`);
   check('current_user get returns exactly 1 row', r.rows && r.rows.length === 1, r.err || `got ${r.rows?.length}`);
   check('current_user columns projected', r.rows && r.rows[0] && r.rows[0].username === 'mockuser' && r.rows[0].ns === 'mockuser', JSON.stringify(r.rows?.[0] || {}).slice(0, 200));
+
+  // --- GITLAB_HOST alone routes the query (x-stackQL-envVar outranks the selector default gitlab.com)
+  mark = log.length;
+  r = await runSql('SELECT id, username FROM gitlab.users.current_user', { GITLAB_HOST: `localhost:${port}` });
+  check('GITLAB_HOST without WHERE host routes to the configured host', r.rows && r.rows.length === 1 && r.rows[0].username === 'mockuser' && log.length - mark === 1, r.err || `got ${r.rows?.length} rows, ${log.length - mark} requests`);
 
   // --- optional-only-argument .get: argument list emitted only when supplied
   mark = log.length;
