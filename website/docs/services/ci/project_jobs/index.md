@@ -147,6 +147,11 @@ GraphQL response envelope
     <td>When a job has finished running.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="has_outdated_deployment" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates the job is a deployment job older than the latest successful deployment to its environment, so the Prevent outdated deployment jobs setting stops it from running. Returns false when the setting is turned off.</td>
+</tr>
+<tr>
     <td><CopyableCode code="job_description" /></td>
     <td><code>string</code></td>
     <td>Description of the job from the `description` keyword in the CI/CD configuration. Null when the job has none, or when it is not a build or a bridge.</td>
@@ -365,6 +370,7 @@ erased_at,
 exit_code,
 failure_message,
 finished_at,
+has_outdated_deployment,
 job_description,
 kind,
 manual_job,
