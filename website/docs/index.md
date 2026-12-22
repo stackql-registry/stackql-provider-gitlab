@@ -329,7 +329,7 @@ SELECT
   json_extract(m.user, '$.name') AS gitlab_name,
   o.status AS okta_status
 FROM gitlab.groups.group_group_members m
-LEFT JOIN okta.user.users o
+LEFT JOIN okta.users.users o
   ON lower(json_extract(o.profile, '$.login')) = lower(json_extract(m.user, '$.username') || '@example.com')
 AND o.subdomain = 'my-okta-org'
 WHERE m.full_path = 'my-group'
