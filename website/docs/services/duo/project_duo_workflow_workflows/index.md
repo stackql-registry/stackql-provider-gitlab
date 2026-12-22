@@ -317,7 +317,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-work_item_iid">
     <td><CopyableCode code="work_item_iid" /></td>
     <td><code>string</code></td>
-    <td>IID of a work item to filter flows by. Requires `projectId` or `projectPath` outside a project.</td>
+    <td>IID of a work item to filter flows by. Outside a project, requires `projectId` or `projectPath`, or `namespaceId` for a work item of the namespace itself, such as an epic.</td>
 </tr>
 <tr id="parameter-workflow_id">
     <td><CopyableCode code="workflow_id" /></td>

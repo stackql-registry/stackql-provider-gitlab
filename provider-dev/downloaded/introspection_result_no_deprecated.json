@@ -8829,8 +8829,8 @@
               "deprecationReason": null
             },
             {
-              "name": "SKILLGUARD",
-              "description": "Skillguard analyzer.",
+              "name": "SKILL_ANALYZER",
+              "description": "Skill Analyzer.",
               "isDeprecated": false,
               "deprecationReason": null
             },
@@ -8942,8 +8942,8 @@
               "deprecationReason": null
             },
             {
-              "name": "SKILLGUARD",
-              "description": "Skillguard analyzer.",
+              "name": "SKILL_ANALYZER",
+              "description": "Skill Analyzer.",
               "isDeprecated": false,
               "deprecationReason": null
             },
@@ -23143,7 +23143,7 @@
             },
             {
               "name": "limit",
-              "description": "Maximum number of CI/CD variables the group can have, or 0 for no limit. Includes the variable count limit when the `ci_group_variable_limits` feature flag is enabled and the `ci_variable_count_limit_override` feature flag is disabled.",
+              "description": "Maximum number of CI/CD variables the group can have, or 0 for no limit. Includes the variable count limit when the `ci_variable_count_limit_override` feature flag is disabled.",
               "args": [],
               "type": {
                 "kind": "NON_NULL",
@@ -24175,6 +24175,18 @@
               "type": {
                 "kind": "SCALAR",
                 "name": "Time",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "hasOutdatedDeployment",
+              "description": "Indicates the job is a deployment job older than the latest successful deployment to its environment, so the Prevent outdated deployment jobs setting stops it from running. Returns false when the setting is turned off.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
                 "ofType": null
               },
               "isDeprecated": false,
@@ -26690,6 +26702,18 @@
               "deprecationReason": null
             },
             {
+              "name": "webPath",
+              "description": "Web path of the group.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "webUrl",
               "description": "Web URL of the group.",
               "args": [],
@@ -26882,6 +26906,18 @@
                   "name": "String",
                   "ofType": null
                 }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "webPath",
+              "description": "Web path of the project.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
               },
               "isDeprecated": false,
               "deprecationReason": null
@@ -27643,7 +27679,24 @@
           "kind": "OBJECT",
           "name": "CiJobTrace",
           "description": null,
-          "fields": [],
+          "fields": [
+            {
+              "name": "size",
+              "description": "Size of the trace in bytes. For a running job, the size when the request is made. This field can only be resolved for one job in any single request.",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "BigInt",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
           "inputFields": null,
           "interfaces": [],
           "enumValues": null,
@@ -67309,6 +67362,16 @@
                   "defaultValue": null
                 },
                 {
+                  "name": "excludeSessionEvents",
+                  "description": "Exclude links with the `SESSION_EVENT` link type, such as system notes the session caused.",
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "Boolean",
+                    "ofType": null
+                  },
+                  "defaultValue": "false"
+                },
+                {
                   "name": "after",
                   "description": "Returns the elements in the list that come after the specified cursor.",
                   "type": {
@@ -68924,61 +68987,61 @@
           "enumValues": [
             {
               "name": "CREATED",
-              "description": "The workflow is created.",
+              "description": "Session is created, and the agent has not started yet.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "RUNNING",
-              "description": "The workflow is running.",
+              "description": "Agent is working.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "PAUSED",
-              "description": "The workflow is paused.",
+              "description": "Session is paused, and does not continue until it is resumed.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "INPUT_REQUIRED",
-              "description": "The workflow is input_required.",
+              "description": "Agent waits for a message from a user: the answer to its question, or the next message in a chat.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "PLAN_APPROVAL_REQUIRED",
-              "description": "The workflow is plan_approval_required.",
+              "description": "Agent waits for a user to approve its plan.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "TOOL_CALL_APPROVAL_REQUIRED",
-              "description": "The workflow is tool_call_approval_required.",
+              "description": "Agent waits for a user to approve a tool call.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "IDLE",
-              "description": "The workflow is idle.",
+              "description": "Agent answered, and the session can be continued. The session did not end, is not waiting for a user, and has no error.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "STOPPED",
-              "description": "The workflow is stopped.",
+              "description": "Session was stopped before it finished, for example because a user canceled it.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "FAILED",
-              "description": "The workflow is failed.",
+              "description": "Session ended with an error.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "FINISHED",
-              "description": "The workflow is finished.",
+              "description": "Agent completed its work, and the session ended.",
               "isDeprecated": false,
               "deprecationReason": null
             }
@@ -68995,37 +69058,37 @@
           "enumValues": [
             {
               "name": "ACTIVE",
-              "description": "Flow sessions with a status group of active.",
+              "description": "Agent is working, or is about to start. Statuses: `CREATED` and `RUNNING`.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "PAUSED",
-              "description": "Flow sessions with a status group of paused.",
+              "description": "Session is paused. Status: `PAUSED`.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "AWAITING_INPUT",
-              "description": "Flow sessions with a status group of awaiting_input.",
+              "description": "Session waits for a user to answer or approve. Statuses: `INPUT_REQUIRED`, `PLAN_APPROVAL_REQUIRED`, and `TOOL_CALL_APPROVAL_REQUIRED`.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "COMPLETED",
-              "description": "Flow sessions with a status group of completed.",
+              "description": "Agent answered or completed its work. Statuses: `FINISHED` and `IDLE`.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "FAILED",
-              "description": "Flow sessions with a status group of failed.",
+              "description": "Session ended with an error. Status: `FAILED`.",
               "isDeprecated": false,
               "deprecationReason": null
             },
             {
               "name": "CANCELED",
-              "description": "Flow sessions with a status group of canceled.",
+              "description": "Session was stopped before it finished. Status: `STOPPED`.",
               "isDeprecated": false,
               "deprecationReason": null
             }
@@ -90286,6 +90349,18 @@
               "deprecationReason": null
             },
             {
+              "name": "webPath",
+              "description": "Web path of the group.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "webUrl",
               "description": "Web URL of the group.",
               "args": [],
@@ -91129,6 +91204,18 @@
                   "name": "GroupPermissions",
                   "ofType": null
                 }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "webPath",
+              "description": "Web path of the group.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
               },
               "isDeprecated": false,
               "deprecationReason": null
@@ -108189,7 +108276,7 @@
             },
             {
               "name": "READ_AGENT_ARTIFACTS",
-              "description": "Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard.",
+              "description": "Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack.",
               "isDeprecated": false,
               "deprecationReason": null
             },
@@ -124284,6 +124371,12 @@
             {
               "name": "REVIEW_STARTED",
               "description": "Merge request reviewer has started a review.",
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "REVIEW_FAILED",
+              "description": "GitLab Duo Code Review failed to complete its review. Only the GitLab Duo Code Review bot can have this state.",
               "isDeprecated": false,
               "deprecationReason": null
             }
@@ -165436,7 +165529,7 @@
                 },
                 {
                   "name": "workItemIid",
-                  "description": "IID of a work item to filter flows by. Requires `projectId` or `projectPath` outside a project.",
+                  "description": "IID of a work item to filter flows by. Outside a project, requires `projectId` or `projectPath`, or `namespaceId` for a work item of the namespace itself, such as an epic.",
                   "type": {
                     "kind": "SCALAR",
                     "name": "String",
@@ -166298,6 +166391,18 @@
               "type": {
                 "kind": "OBJECT",
                 "name": "InheritedCiVariableConnection",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "isCatalogResource",
+              "description": "Indicates if a project is a catalog resource.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
                 "ofType": null
               },
               "isDeprecated": false,
@@ -172634,7 +172739,7 @@
             },
             {
               "name": "topics",
-              "description": "List of project topics.",
+              "description": "List of project topics. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled.",
               "args": [],
               "type": {
                 "kind": "LIST",
@@ -175231,6 +175336,18 @@
               "deprecationReason": null
             },
             {
+              "name": "webPath",
+              "description": "Web path of the project.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "webUrl",
               "description": "Web URL of the project.",
               "args": [],
@@ -175864,6 +175981,18 @@
                   "name": "ProjectPermissions",
                   "ofType": null
                 }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "webPath",
+              "description": "Web path of the project.",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
               },
               "isDeprecated": false,
               "deprecationReason": null
@@ -183895,7 +184024,7 @@
                 },
                 {
                   "name": "workItemIid",
-                  "description": "IID of a work item to filter flows by. Requires `projectId` or `projectPath` outside a project.",
+                  "description": "IID of a work item to filter flows by. Outside a project, requires `projectId` or `projectPath`, or `namespaceId` for a work item of the namespace itself, such as an epic.",
                   "type": {
                     "kind": "SCALAR",
                     "name": "String",
@@ -186533,7 +186662,7 @@
             },
             {
               "name": "topics",
-              "description": "Find project topics.",
+              "description": "Find project topics. Returns no topics for unauthenticated users when the `project_topics_require_authentication` application setting is enabled.",
               "args": [
                 {
                   "name": "search",
@@ -200515,8 +200644,8 @@
               "deprecationReason": null
             },
             {
-              "name": "SKILLGUARD",
-              "description": "SKILLGUARD scan report",
+              "name": "SKILL_ANALYZER",
+              "description": "Skill Analyzer scan report.",
               "isDeprecated": false,
               "deprecationReason": null
             }
@@ -200741,8 +200870,8 @@
               "deprecationReason": null
             },
             {
-              "name": "SKILLGUARD",
-              "description": "Skillguard scanner",
+              "name": "SKILL_ANALYZER",
+              "description": "Skill Analyzer scanner.",
               "isDeprecated": false,
               "deprecationReason": null
             }
@@ -224734,6 +224863,18 @@
             {
               "name": "VULNERABILITY_MANAGEMENT_BUNDLE_TRIAL_BANNER",
               "description": "Callout feature name for vulnerability_management_bundle_trial_banner.",
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "WORK_ITEM_BOARD_VIEW_TIP",
+              "description": "Callout feature name for work_item_board_view_tip.",
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "ORBIT_DISCOVERY_CARD",
+              "description": "Callout feature name for orbit_discovery_card.",
               "isDeprecated": false,
               "deprecationReason": null
             }

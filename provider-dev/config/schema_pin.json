@@ -1,7 +1,7 @@
 {
   "url": "https://gitlab.com/-/graphql/introspection_result_no_deprecated.json",
   "file": "provider-dev/downloaded/introspection_result_no_deprecated.json",
-  "fetchedAt": "2026-12-16T10:48:53Z",
-  "sha256": "d0a4987b7a182524a80f36e2a1cffe73d1ad978b91ddf1dadb24fdaad0ed9617",
-  "bytes": 8229358
+  "fetchedAt": "2026-12-22T00:16:03Z",
+  "sha256": "f46694bda1e9e1bb6e8be67908766292b3b015e56ae9bc72864860e5fc0c1d0c",
+  "bytes": 8235288
 }

@@ -144,6 +144,17 @@ Engine: CI installs the latest stackql release, whose execution engine is omnisd
 - CI needs a stackql release after v1.2.1028 that includes PR #1005.
 - `@stackql/provider-utils` 0.7.12 -> 0.8.0: the generated docs carry a per-page front-matter `description`.
 
+## 13. Schema refresh 2026-12-22
+
+The schema-drift job (issue #1) flagged a new introspection result six days after the item 12 refresh. Accepted with `make refresh-schema`, `make inventory` and `make generate`; the operation mapping did not change, so `generate-accept` was not needed.
+
+- Pin: sha256 `d0a4987b...` (8,229,358 bytes, fetched 2026-12-16) -> `f46694bd...` (8,235,288 bytes, fetched 2026-12-22).
+- Schema: 2,330 types, none added or removed; 9 fields added, none removed (`CiJob.hasOutdatedDeployment`, `Project.isCatalogResource`, `CiJobTrace.size`, `webPath` on six group and project interface types); 1 argument added; enum values: `SKILLGUARD` renamed to `SKILL_ANALYZER` in four analyzer and scanner enums, `MergeRequestReviewState.REVIEW_FAILED` added.
+- Inventory: 430 candidate fields; mapped 257 (list 145, get 112), unchanged. `isCatalogResource` is a new skipped scalar field on the inventory walk.
+- Columns of existing methods: the 12 Project methods gain `is_catalog_resource`, the 2 CiJob methods gain `has_outdated_deployment`. Enum values documented on the analyzer and scanner columns now read `SKILL_ANALYZER`; a query filtering on the literal `SKILLGUARD` no longer matches.
+- Complexity (anonymous, limit 200), the 14 changed queries only: all within the limit. `group_projects.list` 194 -> 196 (over the 190 budget, within the limit), `group_shared_projects.list` 176, `projects.list` and `namespace_security_projects.list` 175, `project_jobs.list` 108. The full gate runs in CI with `GITLAB_TOKEN`.
+- Offline 20/20, integration 27/27 and the meta routes (257 resources) pass on stackql v1.2.1139.
+
 ## Pending
 
 - **Authenticated complexity gate and smoke tier**: done 2026-09-25 with the `.env` token - 244/244 queries within the limit (item 7) and the smoke suite at 30 passed, 0 failed, 1 skipped (the group-members check waits on a group the token belongs to).

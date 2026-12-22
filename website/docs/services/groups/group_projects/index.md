@@ -167,6 +167,11 @@ GraphQL response envelope
     <td>Status of import background job of the project.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="is_catalog_resource" /></td>
+    <td><code>boolean</code></td>
+    <td>Indicates if a project is a catalog resource.</td>
+</tr>
+<tr>
     <td><CopyableCode code="is_forked" /></td>
     <td><code>boolean</code></td>
     <td>Project is forked.</td>
@@ -564,6 +569,7 @@ group_,
 has_jira_vulnerability_issue_creation_enabled,
 http_url_to_repo,
 import_status,
+is_catalog_resource,
 is_forked,
 issues_enabled,
 jira_import_status,

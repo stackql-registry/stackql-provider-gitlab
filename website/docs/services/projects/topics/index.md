@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-host"><code>host</code></a></td>
     <td><a href="#parameter-search"><code>search</code></a></td>
-    <td>Find project topics. Generated from the GitLab GraphQL schema field Query.topics (connection of Topic nodes).</td>
+    <td>Find project topics. Returns no topics for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. Generated from the GitLab GraphQL schema field Query.topics (connection of Topic nodes).</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Find project topics. Generated from the GitLab GraphQL schema field Query.topics (connection of Topic nodes).
+Find project topics. Returns no topics for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. Generated from the GitLab GraphQL schema field Query.topics (connection of Topic nodes).
 
 ```sql
 SELECT
